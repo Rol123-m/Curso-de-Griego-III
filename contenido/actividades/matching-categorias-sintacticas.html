@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Emparejar categorías sintácticas · Griego III</title>
+<meta name="description" content="Empareje 8 categorías de la sintaxis de Wallace con su definición y ejemplo tomados de Filipenses. Seleccione uno de cada columna.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+
+.mt-grid{display:grid;gap:.5rem}
+.mt-btn{background:#fff;color:#1a3a5c;border:1.5px solid #1a3a5c;text-align:left;font-size:.9rem}
+.mt-btn.sel{outline:3px solid #c9a227}
+.mt-btn.ok{background:#2e7d32;border-color:#2e7d32;color:#fff;cursor:default}
+.mt-btn.mal{background:#b02a37;border-color:#b02a37;color:#fff}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Emparejar categorías sintácticas">
+  <header class="act-header">
+    <h1>Emparejar categorías sintácticas</h1>
+    <p class="act-desc">Empareje 8 categorías de la sintaxis de Wallace con su definición y ejemplo tomados de Filipenses. Seleccione uno de cada columna.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel">
+  <h2 style="font-size:1.05rem;margin:.2rem 0 .4rem">Categorías</h2>
+  <div class="mt-grid" id="mt-izq"></div>
+</section>
+<section class="panel">
+  <h2 style="font-size:1.05rem;margin:.2rem 0 .4rem">Definiciones</h2>
+  <div class="mt-grid" id="mt-der"></div>
+</section>
+<div id="mt-aviso" class="panel" hidden aria-live="polite"></div>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var PARES = [["Genitivo subjetivo", "Nombra al que realiza la acción implícita: ἡ ἀγάπη ὑμῶν (1:9)"], ["Genitivo objetivo", "Nombra al que recibe la acción: γνώσεως Χριστοῦ (3:8)"], ["Dativo de medio", "Expresa el instrumento o medio: ἐν τῷ ἐνδυναμοῦντί με (4:13)"], ["Participio concesivo", "Aporta «a pesar de»: ὑπάρχων (2:6)"], ["Infinitivo articular", "El artículo neutro sustantiva el infinitivo: τὸ ζῆν Χριστός (1:21)"], ["Condicional de 1.ª clase", "εἰ + indicativo: supuesto aceptado para argumentar (2:1)"], ["Aoristo", "Acción vista como un todo: ὑπερύψωσεν (2:9)"], ["Perfecto", "Estado resultante, ocurrió y permanece: τετέλεσμαι (3:12)"]];
+var selL = -1, selR = -1;
+var emparejados = 0, intentos = 0, fallos = 0;
+
+function construir() {
+  var izq = document.getElementById('mt-izq');
+  var der = document.getElementById('mt-der');
+  izq.innerHTML = ''; der.innerHTML = '';
+  var l = barajar(PARES.map(function (_, i) { return i; }));
+  var r = barajar(PARES.map(function (_, i) { return i; }));
+  l.forEach(function (i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mt-btn'; b.textContent = PARES[i][0];
+    b.dataset.i = i; b.dataset.lado = 'L';
+    izq.appendChild(b); wire(b);
+  });
+  r.forEach(function (i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mt-btn'; b.textContent = PARES[i][1];
+    b.dataset.i = i; b.dataset.lado = 'R';
+    der.appendChild(b); wire(b);
+  });
+  selL = selR = -1; emparejados = 0; intentos = 0; fallos = 0;
+  document.getElementById('mt-aviso').hidden = true;
+  document.getElementById('act-resultado').innerHTML = '';
+  actualizar();
+}
+function barajar(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function wire(b) {
+  b.addEventListener('click', function () {
+    if (b.classList.contains('ok')) return;
+    if (b.dataset.lado === 'L') {
+      Array.prototype.forEach.call(document.querySelectorAll('.mt-btn[data-lado=L]'), function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel'); selL = parseInt(b.dataset.i, 10);
+    } else {
+      Array.prototype.forEach.call(document.querySelectorAll('.mt-btn[data-lado=R]'), function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel'); selR = parseInt(b.dataset.i, 10);
+    }
+    if (selL !== -1 && selR !== -1) validar();
+  });
+}
+function validar() {
+  intentos++;
+  var bL = document.querySelector('.mt-btn[data-lado=L][data-i="' + selL + '"]');
+  var bR = document.querySelector('.mt-btn[data-lado=R][data-i="' + selR + '"]');
+  if (selL === selR) {
+    bL.classList.add('ok'); bR.classList.add('ok');
+    bL.classList.remove('sel'); bR.classList.remove('sel');
+    emparejados++;
+    aviso('<span class="correcto">✔ Correcto:</span> ' + PARES[selL][0] + ' — ' + PARES[selL][1]);
+  } else {
+    fallos++;
+    bL.classList.add('mal'); bR.classList.add('mal');
+    setTimeout(function () { bL.classList.remove('mal', 'sel'); bR.classList.remove('mal', 'sel'); }, 600);
+    aviso('<span class="incorrecto">✘ No coinciden.</span> Vuelva a intentarlo.');
+  }
+  selL = selR = -1;
+  actualizar();
+  if (emparejados === PARES.length) finalizar();
+}
+function aviso(html) {
+  var a = document.getElementById('mt-aviso');
+  a.hidden = false; a.innerHTML = html;
+}
+function actualizar() {
+  document.getElementById('act-score').textContent =
+    'Emparejados: ' + emparejados + '/' + PARES.length + ' · Intentos: ' + intentos + ' · Fallos: ' + fallos;
+}
+function finalizar() {
+  try {
+    localStorage.setItem('g3:actividad:matching-categorias',
+      JSON.stringify({ fecha: new Date().toISOString(), intentos: intentos, fallos: fallos }));
+  } catch (e) {}
+  document.getElementById('act-resultado').innerHTML =
+    '<div class="final"><strong>¡Completado!</strong><br>Emparejados: ' + PARES.length +
+    '/' + PARES.length + ' con ' + fallos + ' fallos en ' + intentos + ' intentos.' +
+    (fallos === 0 ? ' ¡Sintaxis impecable!' : ' Repase las categorías confundidas.') + '<br>' +
+    '<button type="button" onclick="construir()">Reintentar</button></div>';
+}
+window.construir = construir;
+document.getElementById('btn-reiniciar').addEventListener('click', construir);
+construir();
+
+</script>
+</body>
+</html>

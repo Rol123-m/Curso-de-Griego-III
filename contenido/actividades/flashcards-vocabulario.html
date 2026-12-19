@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Tarjetas de vocabulario griego · Griego III</title>
+<meta name="description" content="34 tarjetas con volteo 3D: vocabulario clave de Filipenses por semana. Marque «La sé» o «Repasar» y complete toda la baraja.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+
+.card3d{perspective:1100px;width:100%;max-width:430px;height:250px;margin:0 auto;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.card3d.volteada .card-inner{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;
+ box-shadow:0 4px 14px rgba(26,58,92,.18)}
+.cara-frontal{background:#1a3a5c;color:#fff}
+.cara-trasera{background:#fbf5e3;color:#212529;transform:rotateY(180deg)}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Tarjetas de vocabulario griego">
+  <header class="act-header">
+    <h1>Tarjetas de vocabulario griego</h1>
+    <p class="act-desc">34 tarjetas con volteo 3D: vocabulario clave de Filipenses por semana. Marque «La sé» o «Repasar» y complete toda la baraja.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel" id="zona-tarjeta">
+  <div class="card3d" id="tarjeta" tabindex="0" role="button" aria-label="Tarjeta: pulse para voltear">
+    <div class="card-inner">
+      <div class="cara cara-frontal">
+        <p class="gr" id="fc-griego" style="font-size:1.9rem;margin:.2rem 0"></p>
+        <p id="fc-translit" style="opacity:.85;font-style:italic"></p>
+        <p style="font-size:.8rem;opacity:.7">Pulse la tarjeta o el botón «Voltear»</p>
+      </div>
+      <div class="cara cara-trasera">
+        <p id="fc-significado" style="font-weight:700;font-size:1.15rem"></p>
+        <p id="fc-semana" class="badge" style="margin-top:.5rem"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="act-bar" style="justify-content:center">
+  <button type="button" id="fc-prev">◀ Anterior</button>
+  <button type="button" id="fc-flip" class="btn-acento">Voltear</button>
+  <button type="button" id="fc-next">Siguiente ▶</button>
+  <button type="button" id="fc-shuffle" class="btn-sec">Mezclar</button>
+</section>
+<section class="act-bar" style="justify-content:center">
+  <button type="button" id="fc-si" class="btn-acento">La sé ✔</button>
+  <button type="button" id="fc-no">Repasar ✘</button>
+</section>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var CARDS = [["κοινωνία", "koinōnía", "participación, comunión (1:5)", 2], ["εὐαγγέλιον", "euangélion", "buena noticia, evangelio", 2], ["μνεία", "mneía", "memoria, mención (1:3)", 2], ["προκοπή", "prokopḗ", "avance, progreso (1:12)", 3], ["πραιτώριον", "praitṓrion", "cuartel pretoriano (1:13)", 3], ["ἐριθεία", "eritheía", "egoísmo partidista (1:16; 2:3)", 3], ["σωτηρία", "sōtēría", "salvación, liberación (1:19)", 4], ["κέρδος", "kérdos", "ganancia (1:21; 3:7)", 4], ["ἀναλύω", "analýō", "desanclar, partir (1:23)", 4], ["πολιτεύομαι", "politeúomai", "vivir como ciudadano (1:27)", 5], ["ἀγών", "agṓn", "lucha, contienda (1:30)", 5], ["ταπεινοφροσύνη", "tapeinophrosýnē", "humildad (2:3)", 6], ["κενοδοξία", "kenodoxía", "vanidad vacía (2:3)", 6], ["μορφή", "morphḗ", "forma esencial (2:6)", 7], ["ἁρπαγμός", "harpagmós", "algo que se retiene (2:6)", 7], ["κενόω", "kenóō", "vaciar, despojarse (2:7)", 7], ["ὑπήκοος", "hypḗkoos", "obediente (2:8)", 7], ["ὑπερυψόω", "hyperypsóō", "exaltar sobremanera (2:9)", 8], ["κύριος", "kýrios", "Señor (2:11)", 8], ["φωστήρ", "phōstḗr", "luminaria, astro (2:15)", 9], ["γογγυσμός", "gongysmós", "murmuración (2:14)", 9], ["ἰσόψυχος", "isópsychos", "de igual ánimo (2:20)", 10], ["δικαιοσύνη", "dikaiosýnē", "justicia (3:9)", 11], ["σκύβαλον", "skýbalon", "basura, desperdicio (3:8)", 11], ["ἀνάστασις", "anástasis", "resurrección (3:11)", 11], ["πολίτευμα", "políteuma", "ciudadanía (3:20)", 12], ["τέλειος", "téleios", "maduro, perfecto (3:15)", 12], ["βραβεῖον", "brabeîon", "premio (3:14)", 12], ["σύζυγος", "sýzygos", "compañero de yugo (4:3)", 13], ["φρουρέω", "phroureō", "guardar como fortaleza (4:7)", 13], ["αὐτάρκης", "autárkēs", "autosuficiente, contento (4:11)", 14], ["θυσία", "thysía", "sacrificio (4:17)", 14], ["φρονέω", "phronéō", "pensar, tener actitud (2:2-5)", 15], ["χαρá", "chará", "gozo (1:4; 4:1)", 15]];
+var orden = CARDS.map(function (_, i) { return i; });
+var idx = 0, volteada = false;
+var marcadas = {}; /* pos -> 'si' | 'no' */
+
+function porRender() {
+  var pos = orden[idx];
+  var c = CARDS[pos];
+  document.getElementById('fc-griego').textContent = c[0];
+  document.getElementById('fc-translit').textContent = '(' + c[1] + ')';
+  document.getElementById('fc-significado').textContent = c[2];
+  document.getElementById('fc-semana').textContent = 'Semana ' + c[3];
+  volteada = false;
+  document.getElementById('tarjeta').classList.remove('volteada');
+  actualizarBarra();
+}
+
+function actualizarBarra() {
+  var si = 0, no = 0;
+  Object.keys(marcadas).forEach(function (k) {
+    if (marcadas[k] === 'si') si++; else no++;
+  });
+  document.getElementById('act-score').textContent =
+    'Tarjeta ' + (idx + 1) + ' de ' + CARDS.length + ' · Sé: ' + si + ' · Repasar: ' + no;
+}
+
+function marcar(valor) {
+  marcadas[orden[idx]] = valor;
+  var total = CARDS.length;
+  if (Object.keys(marcadas).length === total) {
+    var si = 0;
+    Object.keys(marcadas).forEach(function (k) { if (marcadas[k] === 'si') si++; });
+    var pct = Math.round((si / total) * 100);
+    try {
+      localStorage.setItem('g3:actividad:flashcards-vocabulario',
+        JSON.stringify({ fecha: new Date().toISOString(), aciertos: si, total: total }));
+    } catch (e) {}
+    document.getElementById('act-resultado').innerHTML =
+      '<div class="final"><strong>¡Baraja completa!</strong><br>Dominio: ' + si + '/' + total +
+      ' (' + pct + '%).' + (pct >= 85 ? ' ¡Listo para el examen seccional!' :
+      ' Revise las tarjetas marcadas como «Repasar».') + '<br>' +
+      '<button type="button" onclick="reiniciarFC()">Reintentar</button></div>';
+    return;
+  }
+  idx = (idx + 1) % orden.length;
+  porRender();
+}
+
+function reiniciarFC() {
+  marcadas = {}; idx = 0;
+  orden = CARDS.map(function (_, i) { return i; });
+  document.getElementById('act-resultado').innerHTML = '';
+  porRender();
+}
+window.reiniciarFC = reiniciarFC;
+
+document.getElementById('tarjeta').addEventListener('click', function () {
+  volteada = !volteada;
+  this.classList.toggle('volteada', volteada);
+});
+document.getElementById('tarjeta').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+});
+document.getElementById('fc-flip').addEventListener('click', function () {
+  document.getElementById('tarjeta').click();
+});
+document.getElementById('fc-next').addEventListener('click', function () {
+  idx = (idx + 1) % orden.length; porRender();
+});
+document.getElementById('fc-prev').addEventListener('click', function () {
+  idx = (idx - 1 + orden.length) % orden.length; porRender();
+});
+document.getElementById('fc-shuffle').addEventListener('click', function () {
+  for (var i = orden.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = orden[i]; orden[i] = orden[j]; orden[j] = t;
+  }
+  idx = 0; porRender();
+});
+document.getElementById('fc-si').addEventListener('click', function () { marcar('si'); });
+document.getElementById('fc-no').addEventListener('click', function () { marcar('no'); });
+document.getElementById('btn-reiniciar').addEventListener('click', reiniciarFC);
+porRender();
+
+</script>
+</body>
+</html>

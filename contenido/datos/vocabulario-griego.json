@@ -1,0 +1,582 @@
+{
+  "curso": "Griego III: Sintaxis y Exégesis del Nuevo Testamento",
+  "texto": "Filipenses (NA28/UBS5)",
+  "entradas": [
+    {
+      "griego": "ἀπόστολος",
+      "transliteracion": "apóstolos",
+      "significado": "enviado, apóstol",
+      "semana": 1
+    },
+    {
+      "griego": "δοῦλος",
+      "transliteracion": "doulos",
+      "significado": "siervo, esclavo",
+      "semana": 1
+    },
+    {
+      "griego": "ἅγιος",
+      "transliteracion": "hagios",
+      "significado": "santo",
+      "semana": 1
+    },
+    {
+      "griego": "ἐπίσκοπος",
+      "transliteracion": "epískopos",
+      "significado": "supervisor, obispo",
+      "semana": 1
+    },
+    {
+      "griego": "διάκονος",
+      "transliteracion": "diákonos",
+      "significado": "servidor, diácono",
+      "semana": 1
+    },
+    {
+      "griego": "χάρις",
+      "transliteracion": "cháris",
+      "significado": "gracia, favor",
+      "semana": 1
+    },
+    {
+      "griego": "εὐχαριστέω",
+      "transliteracion": "eucharistéō",
+      "significado": "dar gracias",
+      "semana": 2
+    },
+    {
+      "griego": "μνεία",
+      "transliteracion": "mneía",
+      "significado": "memoria, mención",
+      "semana": 2
+    },
+    {
+      "griego": "δεήσις",
+      "transliteracion": "deēsis",
+      "significado": "petición, súplica",
+      "semana": 2
+    },
+    {
+      "griego": "κοινωνία",
+      "transliteracion": "koinōnía",
+      "significado": "participación, comunión",
+      "semana": 2
+    },
+    {
+      "griego": "εὐαγγέλιον",
+      "transliteracion": "euangélion",
+      "significado": "buena noticia, evangelio",
+      "semana": 2
+    },
+    {
+      "griego": "ἐπιτελέω",
+      "transliteracion": "epiteléō",
+      "significado": "llevar a término, completar",
+      "semana": 2
+    },
+    {
+      "griego": "προκοπή",
+      "transliteracion": "prokopḗ",
+      "significado": "avance, progreso",
+      "semana": 3
+    },
+    {
+      "griego": "δεσμός",
+      "transliteracion": "desmós",
+      "significado": "cadena, atadura",
+      "semana": 3
+    },
+    {
+      "griego": "πραιτώριον",
+      "transliteracion": "praitṓrion",
+      "significado": "cuartel pretoriano, palacio",
+      "semana": 3
+    },
+    {
+      "griego": "φθόνος",
+      "transliteracion": "phthónos",
+      "significado": "envidia",
+      "semana": 3
+    },
+    {
+      "griego": "ἔρις",
+      "transliteracion": "eris",
+      "significado": "discordia",
+      "semana": 3
+    },
+    {
+      "griego": "ἐριθεία",
+      "transliteracion": "eritheía",
+      "significado": "egoísmo partidista",
+      "semana": 3
+    },
+    {
+      "griego": "σωτηρία",
+      "transliteracion": "sōtēría",
+      "significado": "salvación, liberación",
+      "semana": 4
+    },
+    {
+      "griego": "ἀποβαίνω",
+      "transliteracion": "apobaínō",
+      "significado": "resultar, salir al fin",
+      "semana": 4
+    },
+    {
+      "griego": "κέρδος",
+      "transliteracion": "kérdos",
+      "significado": "ganancia",
+      "semana": 4
+    },
+    {
+      "griego": "ἀναλύω",
+      "transliteracion": "analýō",
+      "significado": "desanclar, partir",
+      "semana": 4
+    },
+    {
+      "griego": "ἐπιθυμία",
+      "transliteracion": "epithymía",
+      "significado": "deseo",
+      "semana": 4
+    },
+    {
+      "griego": "ἐπιμένω",
+      "transliteracion": "epiménō",
+      "significado": "permanecer, persistir",
+      "semana": 4
+    },
+    {
+      "griego": "πολιτεύομαι",
+      "transliteracion": "politeúomai",
+      "significado": "vivir como ciudadano",
+      "semana": 5
+    },
+    {
+      "griego": "ἄξιος",
+      "transliteracion": "áxios",
+      "significado": "digno, merecedor",
+      "semana": 5
+    },
+    {
+      "griego": "πτύρομαι",
+      "transliteracion": "ptýromai",
+      "significado": "asustarse, retroceder",
+      "semana": 5
+    },
+    {
+      "griego": "ἀντικεῖμαι",
+      "transliteracion": "antikeîmai",
+      "significado": "los adversarios (los que se oponen)",
+      "semana": 5
+    },
+    {
+      "griego": "ἀγών",
+      "transliteracion": "agṓn",
+      "significado": "lucha, contienda",
+      "semana": 5
+    },
+    {
+      "griego": "ἔνδειξις",
+      "transliteracion": "éndeixis",
+      "significado": "prueba, señal",
+      "semana": 5
+    },
+    {
+      "griego": "παράκλησις",
+      "transliteracion": "paráklēsis",
+      "significado": "consuelo, exhortación",
+      "semana": 6
+    },
+    {
+      "griego": "παραμύθιον",
+      "transliteracion": "paramythion",
+      "significado": "consuelo, aliento",
+      "semana": 6
+    },
+    {
+      "griego": "σπλάγχνον",
+      "transliteracion": "splánchnon",
+      "significado": "entrañas, afecto",
+      "semana": 6
+    },
+    {
+      "griego": "οἰκτιρμός",
+      "transliteracion": "oiktirmós",
+      "significado": "compasión, misericordia",
+      "semana": 6
+    },
+    {
+      "griego": "ταπεινοφροσύνη",
+      "transliteracion": "tapeinophrosýnē",
+      "significado": "humildad, mente humilde",
+      "semana": 6
+    },
+    {
+      "griego": "κενοδοξία",
+      "transliteracion": "kenodoxía",
+      "significado": "vanidad vacía",
+      "semana": 6
+    },
+    {
+      "griego": "μορφή",
+      "transliteracion": "morphḗ",
+      "significado": "forma esencial, naturaleza visible",
+      "semana": 7
+    },
+    {
+      "griego": "ὑπάρχω",
+      "transliteracion": "hypáchō",
+      "significado": "existir, ser por naturaleza",
+      "semana": 7
+    },
+    {
+      "griego": "ἁρπαγμός",
+      "transliteracion": "harpagmós",
+      "significado": "algo que se retiene (botín)",
+      "semana": 7
+    },
+    {
+      "griego": "κενόω",
+      "transliteracion": "kenóō",
+      "significado": "vaciar, despojarse",
+      "semana": 7
+    },
+    {
+      "griego": "σχῆμα",
+      "transliteracion": "schēma",
+      "significado": "apariencia externa",
+      "semana": 7
+    },
+    {
+      "griego": "ὑπήκοος",
+      "transliteracion": "hypḗkoos",
+      "significado": "obediente",
+      "semana": 7
+    },
+    {
+      "griego": "ὑπερυψόω",
+      "transliteracion": "hyperypsóō",
+      "significado": "exaltar sobremanera",
+      "semana": 8
+    },
+    {
+      "griego": "χαρίζομαι",
+      "transliteracion": "charízomai",
+      "significado": "conceder gratuitamente",
+      "semana": 8
+    },
+    {
+      "griego": "γόνυ",
+      "transliteracion": "góny",
+      "significado": "rodilla",
+      "semana": 8
+    },
+    {
+      "griego": "γλῶσσα",
+      "transliteracion": "glōssa",
+      "significado": "lengua",
+      "semana": 8
+    },
+    {
+      "griego": "ἐξομολογέω",
+      "transliteracion": "exhomologéō",
+      "significado": "confesar, reconocer",
+      "semana": 8
+    },
+    {
+      "griego": "κύριος",
+      "transliteracion": "kýrios",
+      "significado": "Señor",
+      "semana": 8
+    },
+    {
+      "griego": "κατεργάζομαι",
+      "transliteracion": "katergázomai",
+      "significado": "producir, realizar",
+      "semana": 9
+    },
+    {
+      "griego": "ἐνεργέω",
+      "transliteracion": "energéō",
+      "significado": "operar, actuar",
+      "semana": 9
+    },
+    {
+      "griego": "φωστήρ",
+      "transliteracion": "phōstḗr",
+      "significado": "luminaria, astro",
+      "semana": 9
+    },
+    {
+      "griego": "γογγυσμός",
+      "transliteracion": "gongysmós",
+      "significado": "murmuración",
+      "semana": 9
+    },
+    {
+      "griego": "ἄμεμπτος",
+      "transliteracion": "ámemptos",
+      "significado": "irreprochable",
+      "semana": 9
+    },
+    {
+      "griego": "ἀκέραιος",
+      "transliteracion": "akéraios",
+      "significado": "íntegro, sin mezcla",
+      "semana": 9
+    },
+    {
+      "griego": "ἰσόψυχος",
+      "transliteracion": "isópsychos",
+      "significado": "de igual ánimo",
+      "semana": 10
+    },
+    {
+      "griego": "μεριμνάω",
+      "transliteracion": "merimnáō",
+      "significado": "preocuparse, interesarse",
+      "semana": 10
+    },
+    {
+      "griego": "γνησίως",
+      "transliteracion": "gnēsíōs",
+      "significado": "genuinamente",
+      "semana": 10
+    },
+    {
+      "griego": "συνεργός",
+      "transliteracion": "synergós",
+      "significado": "colaborador",
+      "semana": 10
+    },
+    {
+      "griego": "συστρατιώτης",
+      "transliteracion": "sysstratiṓtēs",
+      "significado": "compañero de armas",
+      "semana": 10
+    },
+    {
+      "griego": "παραβολεύομαι",
+      "transliteracion": "paraboléuomai",
+      "significado": "exponer la vida (juego de azar)",
+      "semana": 10
+    },
+    {
+      "griego": "κύων",
+      "transliteracion": "kyōn",
+      "significado": "perro",
+      "semana": 11
+    },
+    {
+      "griego": "κατατομή",
+      "transliteracion": "katatomḗ",
+      "significado": "mutilación",
+      "semana": 11
+    },
+    {
+      "griego": "περιτομή",
+      "transliteracion": "peritomḗ",
+      "significado": "circuncisión",
+      "semana": 11
+    },
+    {
+      "griego": "δικαιοσύνη",
+      "transliteracion": "dikaiosýnē",
+      "significado": "justicia",
+      "semana": 11
+    },
+    {
+      "griego": "σκύβαλον",
+      "transliteracion": "skýbalon",
+      "significado": "basura, desperdicio",
+      "semana": 11
+    },
+    {
+      "griego": "ἀνάστασις",
+      "transliteracion": "anástasis",
+      "significado": "resurrección",
+      "semana": 11
+    },
+    {
+      "griego": "τελειόω",
+      "transliteracion": "teleióō",
+      "significado": "perfeccionar, completar",
+      "semana": 12
+    },
+    {
+      "griego": "τέλειος",
+      "transliteracion": "téleios",
+      "significado": "maduro, perfecto",
+      "semana": 12
+    },
+    {
+      "griego": "βραβεῖον",
+      "transliteracion": "brabeîon",
+      "significado": "premio",
+      "semana": 12
+    },
+    {
+      "griego": "κλῆσις",
+      "transliteracion": "klēsis",
+      "significado": "llamado, vocación",
+      "semana": 12
+    },
+    {
+      "griego": "πολίτευμα",
+      "transliteracion": "políteuma",
+      "significado": "ciudadanía, comunidad política",
+      "semana": 12
+    },
+    {
+      "griego": "σύμμορφος",
+      "transliteracion": "sýmmorphos",
+      "significado": "conforme en la forma a",
+      "semana": 12
+    },
+    {
+      "griego": "στήκω",
+      "transliteracion": "stēkō",
+      "significado": "mantenerse firme",
+      "semana": 13
+    },
+    {
+      "griego": "παρακαλέω",
+      "transliteracion": "parakaléō",
+      "significado": "exhortar, consolar",
+      "semana": 13
+    },
+    {
+      "griego": "σύζυγος",
+      "transliteracion": "sýzygos",
+      "significado": "compañero de yugo",
+      "semana": 13
+    },
+    {
+      "griego": "συλλαμβάνω",
+      "transliteracion": "syllambánō",
+      "significado": "ayudar, tomar parte con",
+      "semana": 13
+    },
+    {
+      "griego": "ἐπιεικής",
+      "transliteracion": "epieikḗs",
+      "significado": "amable, equitativo",
+      "semana": 13
+    },
+    {
+      "griego": "φρουρέω",
+      "transliteracion": "phroureō",
+      "significado": "guardar como fortaleza",
+      "semana": 13
+    },
+    {
+      "griego": "αὐτάρκης",
+      "transliteracion": "autárkēs",
+      "significado": "autosuficiente, contento",
+      "semana": 14
+    },
+    {
+      "griego": "χρεία",
+      "transliteracion": "chreía",
+      "significado": "necesidad",
+      "semana": 14
+    },
+    {
+      "griego": "δόσις",
+      "transliteracion": "dósis",
+      "significado": "donación, dar",
+      "semana": 14
+    },
+    {
+      "griego": "λήψις",
+      "transliteracion": "lḗpsis",
+      "significado": "recepción",
+      "semana": 14
+    },
+    {
+      "griego": "εὐωδία",
+      "transliteracion": "euōdía",
+      "significado": "fragancia grata",
+      "semana": 14
+    },
+    {
+      "griego": "θυσία",
+      "transliteracion": "thysía",
+      "significado": "sacrificio",
+      "semana": 14
+    },
+    {
+      "griego": "φρονέω",
+      "transliteracion": "phronéō",
+      "significado": "pensar, tener actitud",
+      "semana": 15
+    },
+    {
+      "griego": "χαίρω",
+      "transliteracion": "chaírō",
+      "significado": "alegrarse",
+      "semana": 15
+    },
+    {
+      "griego": "χαρά",
+      "transliteracion": "chará",
+      "significado": "gozo",
+      "semana": 15
+    },
+    {
+      "griego": "παρουσία",
+      "transliteracion": "parousía",
+      "significado": "venida, presencia",
+      "semana": 15
+    },
+    {
+      "griego": "σῴζω",
+      "transliteracion": "sṓzō",
+      "significado": "salvar",
+      "semana": 15
+    },
+    {
+      "griego": "ἀπολογία",
+      "transliteracion": "apología",
+      "significado": "defensa",
+      "semana": 15
+    },
+    {
+      "griego": "ἀσπάζομαι",
+      "transliteracion": "aspázomai",
+      "significado": "saludar",
+      "semana": 16
+    },
+    {
+      "griego": "πνεῦμα",
+      "transliteracion": "pneûma",
+      "significado": "espíritu",
+      "semana": 16
+    },
+    {
+      "griego": "εὐδοκία",
+      "transliteracion": "eudokía",
+      "significado": "beneplácito",
+      "semana": 16
+    },
+    {
+      "griego": "ἐπέχω",
+      "transliteracion": "epéchō",
+      "significado": "sostener, atender",
+      "semana": 16
+    },
+    {
+      "griego": "καυχάομαι",
+      "transliteracion": "kaúchaomai",
+      "significado": "gloriarse",
+      "semana": 16
+    },
+    {
+      "griego": "λογίζομαι",
+      "transliteracion": "logízomai",
+      "significado": "considerar, calcular",
+      "semana": 16
+    }
+  ]
+}

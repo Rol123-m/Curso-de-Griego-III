@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Arrastrar frases al caso correcto · Griego III</title>
+<meta name="description" content="Clasifique 12 frases griegas de Filipenses en las columnas de nominativo, genitivo, dativo y acusativo. Arrastre con ratón o dedo, o pulse frase y columna.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+
+.dd-pool{display:flex;flex-wrap:wrap;gap:.5rem;min-height:3rem}
+.chip{background:#fff;border:1.5px solid #1a3a5c;color:#1a3a5c;border-radius:999px;padding:.35rem .8rem;
+ font-family:'Palatino Linotype','Gentium Plus',serif;font-size:.98rem;cursor:grab;user-select:none;touch-action:none}
+.chip.sel{outline:3px solid #c9a227}
+.chip.ok{background:#2e7d32;border-color:#2e7d32;color:#fff;cursor:default}
+.chip.flotante{position:fixed;z-index:999;pointer-events:none;opacity:.9;transform:rotate(2deg)}
+.dd-columnas{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:.9rem 0}
+.dd-col{border:2px dashed #1a3a5c;border-radius:10px;padding:.6rem;min-height:9rem;background:#f8f9fa}
+.dd-col h3{margin:.1rem 0 .5rem;font-size:.95rem;color:#1a3a5c;text-align:center}
+.dd-col.sobre{background:#fbf5e3;border-style:solid}
+.dd-col.bien{background:#eaf5ea;border-color:#2e7d32;border-style:solid}
+.dd-lista{display:flex;flex-direction:column;gap:.4rem}
+@media(max-width:768px){.dd-columnas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.dd-columnas{grid-template-columns:1fr}}
+.shake{animation:shk .3s}
+@keyframes shk{0%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}100%{transform:translateX(0)}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Arrastrar frases al caso correcto">
+  <header class="act-header">
+    <h1>Arrastrar frases al caso correcto</h1>
+    <p class="act-desc">Clasifique 12 frases griegas de Filipenses en las columnas de nominativo, genitivo, dativo y acusativo. Arrastre con ratón o dedo, o pulse frase y columna.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel">
+  <h2 style="font-size:1.05rem;margin:.2rem 0 .4rem">Frases pendientes</h2>
+  <p style="font-size:.9rem;margin:.2rem 0">Arrastre cada frase a la columna del caso correcto
+  (o pulse la frase y luego la columna; funciona igual en pantalla táctil).</p>
+  <div id="dd-pool" class="dd-pool" aria-label="Frases por clasificar"></div>
+</section>
+<section class="dd-columnas" id="dd-columnas">
+  <div class="dd-col" data-caso="nom" tabindex="0"><h3>Nominativo</h3><div class="dd-lista"></div></div>
+  <div class="dd-col" data-caso="gen" tabindex="0"><h3>Genitivo</h3><div class="dd-lista"></div></div>
+  <div class="dd-col" data-caso="dat" tabindex="0"><h3>Dativo</h3><div class="dd-lista"></div></div>
+  <div class="dd-col" data-caso="acu" tabindex="0"><h3>Acusativo</h3><div class="dd-lista"></div></div>
+</section>
+<div id="dd-aviso" class="panel" hidden aria-live="polite"></div>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var FRASES = [["Παῦλος καὶ Τιμόθεος δοῦλοι…", "nom", "Nominativo (remitentes)", "1:1"], ["ὁ ἐναρκάμενος ἐν ὑμῖν", "nom", "Nominativo sujeto del verbo ἐπιτελέσει", "1:6"], ["Χριστὸς καταγγέλλεται", "nom", "Nominativo sujeto de la pasiva", "1:18"], ["δοῦλοι Χριστοῦ Ἰησοῦ", "gen", "Genitivo de posesión/descripción", "1:1"], ["ἡμέρα Χριστοῦ", "gen", "Genitivo aposicional", "1:6"], ["διὰ φθόνον καὶ ἔριν", "acu", "Acusativo de causa con διά", "1:15"], ["τοὺς δεσμούς μου φανερούς", "acu", "Acusativo objeto + predicativo", "1:12-13"], ["τὸ ὑπὲρ Χριστοῦ", "acu", "Acusativo neutro con artículo (τὸ + infinitivos en aposición)", "1:29"], ["πᾶσιν τοῖς ἁγίοις", "dat", "Dativo de destinatarios", "1:1"], ["ἐν ὅλῳ τῷ πραιτωρίῳ", "dat", "Dativo locativo con ἐν", "1:13"], ["σὺν ἐπισκόποις καὶ διακόνοις", "dat", "Dativo asociativo con σύν", "1:1"], ["τοῖς ἁγίοις πᾶσιν", "dat", "Dativo de destinatarios con adjetivo atributivo", "1:1"]];
+var chips = []; /* DOM de cada frase */
+var selIdx = -1;
+var aciertos = 0, fallos = 0;
+var drag = { activo: false, chip: null, fantasma: null, dx: 0, dy: 0, movio: false, x0: 0, y0: 0 };
+
+function construir() {
+  var pool = document.getElementById('dd-pool');
+  pool.innerHTML = '';
+  chips = [];
+  var orden = FRASES.map(function (_, i) { return i; });
+  for (var i = orden.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = orden[i]; orden[i] = orden[j]; orden[j] = t;
+  }
+  orden.forEach(function (i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = FRASES[i][0];
+    b.dataset.idx = i;
+    pool.appendChild(b);
+    chips.push(b);
+    wire(b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.dd-lista'), function (l) { l.innerHTML = ''; });
+  Array.prototype.forEach.call(document.querySelectorAll('.dd-col'), function (c) {
+    c.classList.remove('bien', 'sobre');
+  });
+  aciertos = 0; fallos = 0; selIdx = -1;
+  document.getElementById('dd-aviso').hidden = true;
+  document.getElementById('act-resultado').innerHTML = '';
+  actualizar();
+}
+
+function wire(chip) {
+  chip.addEventListener('pointerdown', function (e) {
+    if (chip.classList.contains('ok')) return;
+    drag = { activo: true, chip: chip, fantasma: null, movio: false,
+             x0: e.clientX, y0: e.clientY, dx: e.clientX, dy: e.clientY };
+    chip.setPointerCapture(e.pointerId);
+  });
+  chip.addEventListener('pointermove', function (e) {
+    if (!drag.activo || drag.chip !== chip) return;
+    if (!drag.movio && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
+    drag.movio = true;
+    if (!drag.fantasma) {
+      drag.fantasma = chip.cloneNode(true);
+      drag.fantasma.classList.add('flotante');
+      drag.fantasma.style.width = chip.offsetWidth + 'px';
+      document.body.appendChild(drag.fantasma);
+      marcarColumna(e);
+    }
+    drag.fantasma.style.left = (e.clientX - drag.fantasma.offsetWidth / 2) + 'px';
+    drag.fantasma.style.top = (e.clientY - 18) + 'px';
+    marcarColumna(e);
+  });
+  chip.addEventListener('pointerup', function (e) {
+    if (!drag.activo || drag.chip !== chip) return;
+    drag.activo = false;
+    if (drag.fantasma) { drag.fantasma.remove(); drag.fantasma = null; }
+    limpiarSombra();
+    if (drag.movio) {
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var col = el && el.closest ? el.closest('.dd-col') : null;
+      if (col) { soltar(chip, col); } else { seleccionar(chip); }
+      drag.movio = false;
+    } else {
+      /* Tap simple: selección */
+      seleccionar(chip);
+    }
+  });
+  chip.addEventListener('pointercancel', function () {
+    drag.activo = false;
+    if (drag.fantasma) { drag.fantasma.remove(); drag.fantasma = null; }
+    limpiarSombra();
+  });
+}
+
+function seleccionar(chip) {
+  if (chip.classList.contains('ok')) return;
+  Array.prototype.forEach.call(chips, function (c) { c.classList.remove('sel'); });
+  if (selIdx === parseInt(chip.dataset.idx, 10)) { selIdx = -1; return; }
+  selIdx = parseInt(chip.dataset.idx, 10);
+  chip.classList.add('sel');
+  document.getElementById('act-score').textContent =
+    'Frase seleccionada: pulse la columna donde pertenece.';
+}
+
+function marcarColumna(e) {
+  limpiarSombra();
+  var el = document.elementFromPoint(e.clientX, e.clientY);
+  var col = el && el.closest ? el.closest('.dd-col') : null;
+  if (col) col.classList.add('sobre');
+}
+
+function limpiarSombra() {
+  Array.prototype.forEach.call(document.querySelectorAll('.dd-col'), function (c) {
+    c.classList.remove('sobre');
+  });
+}
+
+function soltar(chip, col) {
+  var idx = parseInt(chip.dataset.idx, 10);
+  var f = FRASES[idx];
+  var correcto = (f[1] === col.dataset.caso);
+  if (correcto) {
+    aciertos++;
+    chip.classList.add('ok');
+    chip.classList.remove('sel');
+    col.classList.add('bien');
+    col.querySelector('.dd-lista').appendChild(chip);
+    chip.disabled = true;
+    aviso('<span class="correcto">✔ ' + f[0] + '</span> — ' + f[2] + ' (' + f[3] + ').');
+  } else {
+    fallos++;
+    chip.classList.add('shake');
+    setTimeout(function () { chip.classList.remove('shake'); }, 350);
+    aviso('<span class="incorrecto">✘ ' + f[0] + '</span> no es ' +
+      nombreCaso(col.dataset.caso) + '. ' + f[2] + ' (' + f[3] + '). Inténtelo de nuevo.');
+  }
+  selIdx = -1;
+  actualizar();
+}
+
+function nombreCaso(c) {
+  return { nom: 'nominativo', gen: 'genitivo', dat: 'dativo', acu: 'acusativo' }[c];
+}
+
+function aviso(html) {
+  var a = document.getElementById('dd-aviso');
+  a.hidden = false;
+  a.innerHTML = html;
+}
+
+function actualizar() {
+  var colocadas = document.querySelectorAll('.chip.ok').length;
+  document.getElementById('act-score').textContent =
+    'Aciertos: ' + aciertos + ' · Fallos: ' + fallos + ' · Colocadas: ' + colocadas + '/12';
+  if (colocadas === FRASES.length) {
+    try {
+      localStorage.setItem('g3:actividad:drag-drop-casos',
+        JSON.stringify({ fecha: new Date().toISOString(), aciertos: aciertos, fallos: fallos }));
+    } catch (e) {}
+    document.getElementById('act-resultado').innerHTML =
+      '<div class="final"><strong>¡Clasificación completa!</strong><br>' +
+      'Aciertos: ' + aciertos + ' · Fallos: ' + fallos + '.' +
+      (fallos === 0 ? ' ¡Dominio total del sistema de casos!' :
+       ' Revise las funciones de cada caso en la lección correspondiente.') + '<br>' +
+      '<button type="button" onclick="construir()">Reintentar</button></div>';
+  }
+}
+window.construir = construir;
+
+Array.prototype.forEach.call(document.querySelectorAll('.dd-col'), function (col) {
+  col.addEventListener('click', function () {
+    if (selIdx === -1) return;
+    var chip = chips.filter(function (c) {
+      return parseInt(c.dataset.idx, 10) === selIdx && !c.classList.contains('ok');
+    })[0];
+    if (chip) soltar(chip, col);
+  });
+});
+document.getElementById('btn-reiniciar').addEventListener('click', construir);
+construir();
+
+</script>
+</body>
+</html>

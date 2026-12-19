@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Mapa mental de la sintaxis de Wallace · Griego III</title>
+<meta name="description" content="Mapa colapsable y buscable del sistema sintáctico del curso: casos, artículo, verbo, participios, infinitivos y cláusulas, con ejemplos de Filipenses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+
+.mm ul{list-style:none;margin:.2rem 0 .2rem 1.1rem;padding:0;border-left:2px solid #dee2e6}
+.mm > ul{margin-left:0;border-left:none}
+.mm .nodo{display:flex;align-items:center;gap:.4rem;margin:.25rem 0}
+.mm .toggle{width:1.7rem;height:1.7rem;padding:0;border-radius:6px;font-size:.8rem;line-height:1;background:#eef2f7;color:#1a3a5c;border:1px solid #dee2e6}
+.mm .toggle.hoja{visibility:hidden}
+.mm .etiqueta{background:#fff;border:1px solid #dee2e6;border-radius:8px;padding:.3rem .7rem;text-align:left}
+.mm .nivel1 > .nodo .etiqueta{background:#1a3a5c;color:#fff;border-color:#1a3a5c;font-weight:700}
+.mm .nivel2 > .nodo .etiqueta{background:#eef2f7;font-weight:600;color:#1a3a5c}
+.mm .coincide .etiqueta{outline:3px solid #c9a227}
+.mm .oculto{display:none}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Mapa mental de la sintaxis de Wallace">
+  <header class="act-header">
+    <h1>Mapa mental de la sintaxis de Wallace</h1>
+    <p class="act-desc">Mapa colapsable y buscable del sistema sintáctico del curso: casos, artículo, verbo, participios, infinitivos y cláusulas, con ejemplos de Filipenses.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="act-bar">
+  <input type="search" id="mm-buscar" placeholder="Buscar nodo (p. ej. dativo, perfecto, ἵna)…"
+         aria-label="Buscar en el mapa" style="flex:1;min-width:220px;padding:.5rem .8rem;
+         border:1.5px solid #1a3a5c;border-radius:8px;font-size:.95rem">
+  <button type="button" id="mm-expandir" class="btn-sec">Expandir todo</button>
+  <button type="button" id="mm-colapsar" class="btn-sec">Colapsar todo</button>
+</section>
+<section class="panel" id="mm-zona"></section>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var MAPA = [{"t": "Sistema de casos", "c": [{"t": "Nominativo", "c": [{"t": "Sujeto"}, {"t": "Predicativo (δοῦλοι, 1:1)"}, {"t": "Sustantivado"}]}, {"t": "Genitivo", "c": [{"t": "Adjetival (posesión, aposicional: ἡμέρα Χριστοῦ, 1:6)"}, {"t": "Verbal: subjetivo/objetivo (πίστις Χριστοῦ, 3:9)"}, {"t": "Preposicional (ἐκ, διά, ὑπέρ)"}]}, {"t": "Dativo", "c": [{"t": "Interés y referencia (ἐν τούτῳ, 1:18)"}, {"t": "Medio (ἐν τῷ ἐνδυναμοῦντί με, 4:13)"}, {"t": "Locativo (πραιτώριον, 1:13)"}, {"t": "Asociativo (σύν: σὺν Χριστῷ, 1:23)"}]}, {"t": "Acusativo", "c": [{"t": "Objeto directo (ἐπιθυμίαν, 1:23)"}, {"t": "Predicativo del objeto (φανερούς, 1:13)"}, {"t": "Extensión"}]}, {"t": "Vocativo", "c": [{"t": "Directo e indirecto (Φιλιππησίοι, 4:15)"}]}]}, {"t": "El artículo", "c": [{"t": "Identificación y posesión implícita"}, {"t": "Sustantivación (τὸ ἐπιεικές, 4:5; οἱ ἐκ τῆς Καίσαρος οἰκίας, 4:22)"}, {"t": "Con infinitivo: τοῦ, τὸ, τῷ (1:21; 3:16)"}, {"t": "Regla de Colwell (κύριος preverbal, 2:11)"}, {"t": "Granville Sharp (τῷ θεῷ καὶ πατρὶ, 4:20)"}]}, {"t": "El verbo", "c": [{"t": "Tiempo y aspecto", "c": [{"t": "Aoristo — acción como un todo (ὑπερύψωσεν, 2:9)"}, {"t": "Presente — en curso (ἐνεργῶν, 2:13)"}, {"t": "Perfecto — estado resultante (τετέλεσμαι, 3:12)"}, {"t": "Pluscuamperfecto — estado en el pasado"}]}, {"t": "Voz", "c": [{"t": "Activa"}, {"t": "Media (interés del sujeto)"}, {"t": "Pasiva (agente ὑπό + gen.: 1:28)"}]}, {"t": "Modo", "c": [{"t": "Indicativo (realidad)"}, {"t": "Subjuntivo (ἵνα; condicional 3.ª: 1:22)"}, {"t": "Imperativo (aspecto en mandatos: 2:5, 12)"}]}]}, {"t": "Participios", "c": [{"t": "Adverbial", "c": [{"t": "Temporal (λαβών, 2:7)"}, {"t": "Medio/manera (ἡγούμενοι, 2:3)"}, {"t": "Concesivo (ὑπάρχων, 2:6)"}, {"t": "Causal (δεξάμενος, 4:18)"}]}, {"t": "Adjetival (atributivo o predicativo)"}, {"t": "Sustantivado (ὁ ἐνεργῶν, 2:13)"}]}, {"t": "Infinitivos", "c": [{"t": "Articular: sujeto u objeto (τὸ ζῆν Χριστός, 1:21; τὸ φρονεῖν, 4:2)"}, {"t": "Con preposición: διά τὸ (causa), εἰς τὸ (propósito), ἐν τῷ (tiempo)"}]}, {"t": "Cláusulas y partículas", "c": [{"t": "Condicionales 1.ª a 4.ª clase (εἴ…, 2:1)"}, {"t": "ἵνα (propósito/resultado) y ὅτι (contenido)"}, {"t": "Relativas: ὅς, ἥτις, ὅστις (2:20; 4:3)"}, {"t": "Partículas: δέ, γάρ, ἀλλά, οὖν, ὅμως"}]}];
+
+function construir() {
+  document.getElementById('mm-zona').innerHTML =
+    '<div class="mm">' + render(MAPA, 1) + '</div>';
+  wire();
+}
+function render(nodos, nivel) {
+  var html = '<ul class="' + (nivel === 1 ? 'raiz' : '') + '">';
+  nodos.forEach(function (n, i) {
+    var clase = 'nodo-bloque nivel' + nivel;
+    html += '<li class="' + clase + '" data-t="' + n.t.toLowerCase().replace(/"/g, '') + '">' +
+      '<div class="nodo">' +
+      '<button type="button" class="toggle ' + (n.c ? '' : 'hoja') + '" aria-expanded="true">▾</button>' +
+      '<button type="button" class="etiqueta">' + n.t + '</button>' +
+      '</div>';
+    if (n.c) html += render(n.c, nivel + 1);
+    html += '</li>';
+  });
+  return html + '</ul>';
+}
+function wire() {
+  Array.prototype.forEach.call(document.querySelectorAll('.toggle'), function (b) {
+    b.addEventListener('click', function () {
+      var li = this.closest('li');
+      var sub = li.querySelector('ul');
+      if (!sub) return;
+      var oculto = sub.classList.toggle('oculto');
+      this.textContent = oculto ? '▸' : '▾';
+      this.setAttribute('aria-expanded', oculto ? 'false' : 'true');
+    });
+  });
+}
+document.getElementById('mm-expandir').addEventListener('click', function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.mm ul'), function (u) { u.classList.remove('oculto'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.toggle'), function (b) {
+    b.textContent = '▾'; b.setAttribute('aria-expanded', 'true');
+  });
+});
+document.getElementById('mm-colapsar').addEventListener('click', function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.mm ul:not(.raiz)'), function (u) { u.classList.add('oculto'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.toggle:not(.hoja)'), function (b) {
+    b.textContent = '▸'; b.setAttribute('aria-expanded', 'false');
+  });
+});
+document.getElementById('mm-buscar').addEventListener('input', function () {
+  var q = this.value.normalize ? null : null; /* placeholder */
+  var term = this.value.trim().toLowerCase();
+  var visibles = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.mm li.nodo-bloque'), function (li) {
+    li.classList.remove('coincide');
+    li.classList.remove('oculto-directo');
+  });
+  if (!term) {
+    Array.prototype.forEach.call(document.querySelectorAll('.mm ul'), function (u) { u.classList.remove('oculto'); });
+    actualizarContador(null);
+    return;
+  }
+  var lis = Array.prototype.slice.call(document.querySelectorAll('.mm li.nodo-bloque'));
+  lis.forEach(function (li) {
+    var t = li.getAttribute('data-t') || '';
+    if (t.indexOf(term) !== -1) {
+      li.classList.add('coincide');
+      var p = li.parentElement.closest('li');
+      while (p) { p.querySelector('ul') && p.querySelector('ul').classList.remove('oculto'); p = p.parentElement.closest('li'); }
+    } else {
+      /* ocultar si ningún descendiente coincide */
+      var descMatch = Array.prototype.some.call(li.querySelectorAll('li.nodo-bloque'), function (d) {
+        return (d.getAttribute('data-t') || '').indexOf(term) !== -1;
+      });
+      if (!descMatch) li.classList.add('oculto-directo');
+    }
+  });
+  visibles = document.querySelectorAll('.mm li.nodo-bloque:not(.oculto-directo)').length;
+  actualizarContador(visibles);
+});
+function actualizarContador(n) {
+  var total = document.querySelectorAll('.mm li.nodo-bloque').length;
+  document.getElementById('act-score').textContent = n === null ?
+    'Nodos: ' + total : 'Visibles: ' + n + '/' + total;
+}
+window.construir = construir;
+document.getElementById('btn-reiniciar').addEventListener('click', function () {
+  document.getElementById('mm-buscar').value = '';
+  construir();
+  document.dispatchEvent(new Event('input'));
+});
+construir();
+actualizarContador(null);
+
+</script>
+</body>
+</html>

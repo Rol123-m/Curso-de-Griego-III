@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Verdadero o falso con explicación · Griego III</title>
+<meta name="description" content="15 afirmaciones sobre la sintaxis y la exégesis de Filipenses; cada respuesta recibe explicación inmediata. Puntuación final con recomendación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Verdadero o falso con explicación">
+  <header class="act-header">
+    <h1>Verdadero o falso con explicación</h1>
+    <p class="act-desc">15 afirmaciones sobre la sintaxis y la exégesis de Filipenses; cada respuesta recibe explicación inmediata. Puntuación final con recomendación.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel">
+  <h2 style="font-size:1.05rem;margin:.2rem 0 .4rem">Instrucciones</h2>
+  <p style="margin:.2rem 0">Responda las 15 afirmaciones. Cada respuesta muestra la explicación inmediata.
+  Se necesita 10 o más correctas para sentirse listo para el examen seccional.</p>
+</section>
+<section id="vf-zona" aria-live="polite"></section>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var VF = [["El vocativo en griego sirve para dirigirse directamente a alguien (Φιλιππησίοι, 4:15).", true, "El vocativo marca los cambios de tono: ἀδελφοί (1:12), γνήσιε σύζυγε (4:3), Φιλιππησίοι (4:15)."], ["En 1:9, ἡ ἀγάπη ὑμῶν es un genitivo objetivo: el amor dirigido hacia ustedes.", false, "Es subjetivo: el amor que ellos tienen y que debe crecer en conocimiento (1:9)."], ["La primera clase condicional (εἰ + indicativo) afirma que el supuesto es verdadero.", false, "No afirma verdad: el hablante lo da por aceptado para avanzar el argumento (2:1)."], ["El dativo en ἐν ὅλῳ τῷ πραιτωρίῳ (1:13) es locativo.", true, "«En todo el pretorio»: esfera espacial; apoya la datación romana."], ["τὸ ζῆν Χριστός (1:21) es una construcción equativa: «el vivir es Cristo».", true, "Dos infinitivos articulares con Χριστός y κέρδος como predicados."], ["El artículo ante un infinitivo siempre introduce una causa.", false, "El matiz lo fija la preposición: διά τὸ = causa; εἰς τὸ = propósito; ἐν τῷ = tiempo."], ["ὑπάρχων (2:6) es un participio adverbial concesivo: «aunque existía».", true, "Presente de estado: la igualdad con Dios era un hecho permanente."], ["La kenosis de 2:7 implica la pérdida de atributos divinos.", false, "El participio λαβών define el cómo: tomar forma de siervo = encarnación, no desdivinización."], ["El perfecto griego expresa una acción pasada sin efectos presentes.", false, "Al revés: el perfecto declara un estado resultante (πεποιθὼς, τετέλεσμαι)."], ["En 2:11, κύριος anártrico y preverbal destaca el título «Señor» (regla de Colwell).", true, "Predicado preverbal sin artículo: énfasis cualitativo/titular; cf. Isa. 45:23 LXX."], ["La voz pasiva expresa al agente con ὑπό + genitivo.", true, "Ejemplo: μὴ πτυρόμενοι ὑπὸ τῶν ἀντικειμένων (1:28)."], ["κατεργάζεσθε (2:12) es un imperativo aoristo: hágalo una vez.", false, "Es presente (medio/deponente): «sigan realizando», proceso continuo."], ["ὅστις en 2:20 aporta matiz cualitativo: «de la clase que».", true, "Nadie de la clase que genuinamente se preocupe por ustedes."], ["τὸ πολίτευμα ἐν οὐρανοῖς ὑπάρχει (3:20) dice que la ciudadanía celestial es una promesa futura.", false, "ὑπάρχει (presente): la ciudadanía ya existe; funda la conducta de 1:27."], ["La regla de Granville Sharp en τῷ θεῷ καὶ πατρὶ ἡμῶν (4:20) designa una sola persona.", true, "Artículo + sustantivo + καί + sustantivo singular personal = el Dios y Padre."]];
+var respuestas = [];
+
+function construir() {
+  respuestas = new Array(VF.length).fill(null);
+  var zona = document.getElementById('vf-zona');
+  var html = '';
+  VF.forEach(function (f, i) {
+    html += '<div class="panel vf-item" id="vf-' + i + '">' +
+      '<p style="font-weight:600;margin:.2rem 0 .5rem">' + (i + 1) + '. ' + f[0] + '</p>' +
+      '<div class="act-bar" style="margin-top:0">' +
+      '<button type="button" class="vf-v" data-i="' + i + '">Verdadero</button>' +
+      '<button type="button" class="vf-f" data-i="' + i + '">Falso</button>' +
+      '</div><div class="vf-fb" id="vf-fb-' + i + '" hidden style="margin-top:.6rem;font-size:.92rem"></div>' +
+      '</div>';
+  });
+  zona.innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('.vf-v, .vf-f'), function (b) {
+    b.addEventListener('click', function () { responder(parseInt(this.dataset.i, 10), this.classList.contains('vf-v')); });
+  });
+  document.getElementById('act-resultado').innerHTML = '';
+  actualizar();
+}
+
+function responder(i, dijisteV) {
+  if (respuestas[i] !== null) return;
+  var verdad = VF[i][1];
+  respuestas[i] = (dijisteV === verdad);
+  var item = document.getElementById('vf-' + i);
+  var botones = item.querySelectorAll('button');
+  botones[0].disabled = true; botones[1].disabled = true;
+  var btn = dijisteV ? botones[0] : botones[1];
+  if (respuestas[i]) { btn.classList.add('btn-acento'); }
+  else { btn.style.background = '#b02a37'; btn.style.borderColor = '#b02a37'; }
+  var fb = document.getElementById('vf-fb-' + i);
+  fb.hidden = false;
+  fb.innerHTML = (respuestas[i] ? '<span class="correcto">✔ Correcto.</span> ' :
+    '<span class="incorrecto">✘ La respuesta era: ' + (verdad ? 'VERDADERO' : 'FALSO') + '.</span> ') +
+    VF[i][2];
+  actualizar();
+}
+
+function actualizar() {
+  var ok = 0, resp = 0;
+  respuestas.forEach(function (r) { if (r !== null) { resp++; if (r) ok++; } });
+  document.getElementById('act-score').textContent =
+    'Respondidas: ' + resp + '/15 · Correctas: ' + ok;
+  if (resp === VF.length) {
+    try {
+      localStorage.setItem('g3:actividad:verdadero-falso',
+        JSON.stringify({ fecha: new Date().toISOString(), aciertos: ok, total: VF.length }));
+    } catch (e) {}
+    document.getElementById('act-resultado').innerHTML =
+      '<div class="final"><strong>Puntuación final: ' + ok + '/15</strong><br>' +
+      (ok >= 12 ? '¡Excelente dominio de la sintaxis y la exégesis de Filipenses!' :
+       ok >= 10 ? 'Bien. Revise los ítems fallados antes del examen seccional.' :
+       'Recomendación: relea las lecciones de las semanas correspondientes.') + '<br>' +
+      '<button type="button" onclick="construir()">Reintentar</button></div>';
+  }
+}
+window.construir = construir;
+document.getElementById('btn-reiniciar').addEventListener('click', construir);
+construir();
+
+</script>
+</body>
+</html>

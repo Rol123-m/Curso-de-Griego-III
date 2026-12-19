@@ -1,0 +1,35 @@
+/* ============================================================
+   activity.css — estilos referenciales de actividades/juegos
+   NOTA: cada actividad HTML es autocontenida (CSS embebido);
+   este archivo sirve como referencia de tokens y para futuras
+   actividades que se quieran enlazar externamente.
+   ============================================================ */
+
+.act {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.2rem 2.5rem;
+  background: #fff;
+  min-height: 100vh;
+}
+.act-header { border-bottom: 3px solid #c9a227; padding-bottom: 1rem; margin-bottom: 1.4rem; }
+.act-header h1 { color: #1a3a5c; font-size: 1.6rem; margin: 0 0 .4rem; }
+.act-desc { color: #3b4653; }
+.act-bar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: .8rem; }
+.act-score { font-weight: 700; color: #1a3a5c; }
+.act-footer {
+  max-width: 900px; margin: 0 auto; padding: 1rem 1.2rem 2rem;
+  font-size: .8rem; color: #5c6773; text-align: center;
+}
+.act-panel {
+  border: 1px solid #dee2e6; border-radius: 10px;
+  padding: 1rem 1.1rem; background: #f8f9fa; margin: .8rem 0;
+}
+.act-final {
+  background: #1a3a5c; color: #fff; border-radius: 10px;
+  padding: 1.2rem; text-align: center; margin-top: 1.2rem;
+}
+.act-final button { margin-top: .8rem; }
+@media (max-width: 480px) {
+  .act { padding: 1rem .8rem 2rem; }
+}

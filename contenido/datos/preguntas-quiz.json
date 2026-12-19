@@ -1,0 +1,390 @@
+{
+  "curso": "Griego III: Sintaxis y Exégesis del Nuevo Testamento",
+  "total": 32,
+  "preguntas": [
+    {
+      "semana": 1,
+      "pregunta": "En «δοῦλοι Χριστοῦ Ἰησοῦ» (1:1), Χριστοῦ Ἰησοῦ está en:",
+      "opciones": [
+        "Nominativo",
+        "Genitivo",
+        "Dativo",
+        "Vocativo"
+      ],
+      "correcta": 1,
+      "explicacion": "Genitivo que describe a los nominativos δοῦλοι: «siervos de Cristo Jesús»."
+    },
+    {
+      "semana": 1,
+      "pregunta": "El dativo en «χάρις ὑμῖν» (1:2) expresa:",
+      "opciones": [
+        "El agente de la acción",
+        "El destinatario o beneficiario",
+        "El tiempo de la acción",
+        "La comparación"
+      ],
+      "correcta": 1,
+      "explicacion": "Dativo de destinatario: la gracia se dirige «a ustedes»."
+    },
+    {
+      "semana": 2,
+      "pregunta": "En «ἡ ἀγάπη ὑμῶν» (1:9), ὑμῶν expresa:",
+      "opciones": [
+        "Genitivo objetivo: amor hacia ustedes",
+        "Genitivo subjetivo: el amor que ustedes tienen",
+        "Posesión de un objeto",
+        "Tiempo"
+      ],
+      "correcta": 1,
+      "explicacion": "El contexto pide que ese amor crezca en conocimiento: es el amor que ellos dan."
+    },
+    {
+      "semana": 2,
+      "pregunta": "«ἄχρι ἡμέρας Χριστοῦ» (1:6) contiene un genitivo:",
+      "opciones": [
+        "Aposicional que identifica el día",
+        "Plural con artículo",
+        "De comparación",
+        "De agente con ὑπό"
+      ],
+      "correcta": 0,
+      "explicacion": "El día ES de Cristo; frase propia de Filipenses (1:6, 10; 2:16)."
+    },
+    {
+      "semana": 3,
+      "pregunta": "«ἐν ὅλῳ τῷ πραιτωρίῳ» (1:13) es dativo:",
+      "opciones": [
+        "De interés",
+        "Locativo",
+        "De comparación",
+        "De posesión"
+      ],
+      "correcta": 1,
+      "explicacion": "Locativo/esfera: «en todo el pretorio»."
+    },
+    {
+      "semana": 3,
+      "pregunta": "Según la hipótesis más común, Pablo escribió Filipenses desde:",
+      "opciones": [
+        "Corinto",
+        "Éfeso",
+        "Roma",
+        "Antioquía"
+      ],
+      "correcta": 2,
+      "explicacion": "Guardia pretoriana (1:13) y «casa del César» (4:22) apoyan Roma; se discuten Cesarea y Éfeso."
+    },
+    {
+      "semana": 4,
+      "pregunta": "En «τὸ ζῆν Χριστός» (1:21), Χριστός es:",
+      "opciones": [
+        "Sujeto",
+        "Predicado nominativo",
+        "Vocativo",
+        "Genitivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Construcción equativa: «el vivir es Cristo»; el énfasis cae sobre Χριστός."
+    },
+    {
+      "semana": 4,
+      "pregunta": "«τὸ ἀναλῦσαι» (1:23) funciona como:",
+      "opciones": [
+        "Sujeto de ἔχω",
+        "Objeto directo de ἔχω (tener el deseo)",
+        "Vocativo",
+        "Adverbio"
+      ],
+      "correcta": 1,
+      "explicacion": "«Tengo el deseo de partir»: objeto del infinitivo articular."
+    },
+    {
+      "semana": 5,
+      "pregunta": "πολιτεύεσθε (1:27) evoca:",
+      "opciones": [
+        "Un término comercial",
+        "La vida cívica de la colonia",
+        "Un término militar",
+        "Un término sacrificial"
+      ],
+      "correcta": 1,
+      "explicacion": "Léxico cívico; cf. πολίτευμα 3:20."
+    },
+    {
+      "semana": 5,
+      "pregunta": "En 1:29, el sufrimiento «fue concedido» (ἐχαρίσθη):",
+      "opciones": [
+        "Como castigo",
+        "Como gracia, junto con creer",
+        "Como opcional",
+        "Solo para los apóstoles"
+      ],
+      "correcta": 1,
+      "explicacion": "El mismo verbo de la gracia rige creer y padecer."
+    },
+    {
+      "semana": 6,
+      "pregunta": "Las cuatro εἴ de 2:1 son condicionales:",
+      "opciones": [
+        "De segunda clase",
+        "De primera clase",
+        "De tercera clase",
+        "De cuarta clase"
+      ],
+      "correcta": 1,
+      "explicacion": "εἰ + indicativo: supuestos aceptados para el argumento."
+    },
+    {
+      "semana": 6,
+      "pregunta": "«ἐὰν δὲ τὸ ζῆν ἐν σαρκί» (1:22) es condicional de:",
+      "opciones": [
+        "Primera",
+        "Segunda",
+        "Tercera",
+        "Cuarta"
+      ],
+      "correcta": 2,
+      "explicacion": "ἐάν + subjuntivo: supuesto futuro probable."
+    },
+    {
+      "semana": 7,
+      "pregunta": "ὑπάρχων (2:6) es participio:",
+      "opciones": [
+        "Adjetival atributivo",
+        "Adverbial concesivo",
+        "Sustantivado",
+        "Imperativo"
+      ],
+      "correcta": 1,
+      "explicacion": "«Aunque existiendo en forma de Dios»: concesivo."
+    },
+    {
+      "semana": 7,
+      "pregunta": "El matiz de λαβών (2:7) es:",
+      "opciones": [
+        "Concesivo",
+        "De medio / manera",
+        "Causal",
+        "Temporal posterior"
+      ],
+      "correcta": 1,
+      "explicacion": "Define la manera de la kenosis: tomando forma de siervo."
+    },
+    {
+      "semana": 8,
+      "pregunta": "El aspecto del perfecto expresa:",
+      "opciones": [
+        "Acción futura",
+        "Acción en curso",
+        "Estado resultante de una acción pasada",
+        "Mera probabilidad"
+      ],
+      "correcta": 2,
+      "explicacion": "Ocurrió y su efecto permanece."
+    },
+    {
+      "semana": 8,
+      "pregunta": "ὑπερύψωσεν (2:9) es:",
+      "opciones": [
+        "Presente",
+        "Aoristo",
+        "Perfecto",
+        "Pluscuamperfecto"
+      ],
+      "correcta": 1,
+      "explicacion": "Aoristo activo: el acto de exaltar como un todo."
+    },
+    {
+      "semana": 9,
+      "pregunta": "κατεργάζεσθε (2:12) es:",
+      "opciones": [
+        "Aoristo activo",
+        "Presente medio / deponente",
+        "Perfecto pasivo",
+        "Pluscuamperfecto"
+      ],
+      "correcta": 1,
+      "explicacion": "Presente: proceso continuo; forma deponente."
+    },
+    {
+      "semana": 9,
+      "pregunta": "El agente en voz pasiva se expresa normalmente con:",
+      "opciones": [
+        "ἐν + dativo",
+        "ὑπό + genitivo",
+        "μετά + genitivo",
+        "εἰς + acusativo"
+      ],
+      "correcta": 1,
+      "explicacion": "ὑπό + genitivo; el medio con διά + genitivo; el instrumento con dativo."
+    },
+    {
+      "semana": 10,
+      "pregunta": "διά + genitivo expresa:",
+      "opciones": [
+        "Causa",
+        "Medio",
+        "Después de",
+        "A pesar de"
+      ],
+      "correcta": 1,
+      "explicacion": "Causa = διά + acusativo; medio = διά + genitivo."
+    },
+    {
+      "semana": 10,
+      "pregunta": "ὅστις en 2:20 aporta matiz:",
+      "opciones": [
+        "Demostrativo lejano",
+        "Cualitativo («de la clase que»)",
+        "Interrogativo",
+        "Posesivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Nadie de la clase que genuinamente se preocupe por ustedes."
+    },
+    {
+      "semana": 11,
+      "pregunta": "El debate πίστις Χριστοῦ (3:9) gira sobre si el genitivo es:",
+      "opciones": [
+        "De tiempo o de lugar",
+        "Subjetivo u objetivo",
+        "Posesivo o aposicional",
+        "De agente con ὑπό"
+      ],
+      "correcta": 1,
+      "explicacion": "¿La fe que Cristo tiene (fidelidad) o la fe que se tiene en Cristo?"
+    },
+    {
+      "semana": 11,
+      "pregunta": "«ἐπὶ τῇ πίστει» (3:9) usa el dativo como:",
+      "opciones": [
+        "Instrumento material",
+        "Base o fundamento",
+        "Tiempo",
+        "Compañía"
+      ],
+      "correcta": 1,
+      "explicacion": "La justicia de Dios «basada en» la fe."
+    },
+    {
+      "semana": 12,
+      "pregunta": "τετέλεσμαι (3:12) expresa:",
+      "opciones": [
+        "Acción futura",
+        "Acción momentánea",
+        "Estado resultante presente",
+        "Mandato"
+      ],
+      "correcta": 2,
+      "explicacion": "Perfecto pasivo: «estoy ya perfeccionado» (y Pablo lo niega)."
+    },
+    {
+      "semana": 12,
+      "pregunta": "El pluscuamperfecto en griego:",
+      "opciones": [
+        "Es muy frecuente",
+        "Indica un estado en el pasado",
+        "Solo aparece en vocativo",
+        "Reemplaza al aoristo"
+      ],
+      "correcta": 1,
+      "explicacion": "Estado anterior a otro punto del pasado; raro en el NT."
+    },
+    {
+      "semana": 13,
+      "pregunta": "En 4:2, Pablo exhorta a:",
+      "opciones": [
+        "Pedro y Juan",
+        "Euodia y Síntique a pensar lo mismo",
+        "Solo a los epíscopos",
+        "Al carcelero"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos mujeres líderes de la comunidad; cf. 4:3 (αἵτινες)."
+    },
+    {
+      "semana": 13,
+      "pregunta": "«γνήσιε σύζυγε» (4:3) probablemente designa:",
+      "opciones": [
+        "Un colaborador fiel de yugo",
+        "Un hijo pequeño",
+        "Un enemigo interno",
+        "Un procónsul"
+      ],
+      "correcta": 0,
+      "explicacion": "El sentido básico es «compañero de yunta»; el destinatario exacto se debate."
+    },
+    {
+      "semana": 14,
+      "pregunta": "La regla de Granville Sharp implica que τῷ θεῷ καὶ πατρὶ (4:20) designa:",
+      "opciones": [
+        "Dos personas distintas",
+        "Una sola persona (el Dios y Padre)",
+        "Una ciudad",
+        "Un título imperial"
+      ],
+      "correcta": 1,
+      "explicacion": "Artículo + sustantivo + καί + sustantivo singular personal = mismo referente."
+    },
+    {
+      "semana": 14,
+      "pregunta": "«ὅμως καλῶς ἐποιήσατε» (4:14): ὅμως introduce:",
+      "opciones": [
+        "Causa",
+        "Contraste («sin embargo»)",
+        "Propósito",
+        "Tiempo"
+      ],
+      "correcta": 1,
+      "explicacion": "«Sin embargo, hicieron bien en participar»."
+    },
+    {
+      "semana": 15,
+      "pregunta": "El verbo que sirve de espina dorsal a Filipenses es:",
+      "opciones": [
+        "φρονέω (pensar, tener actitud)",
+        "γράφω (escribir)",
+        "βαπτίζω",
+        "λατρεύω"
+      ],
+      "correcta": 0,
+      "explicacion": "Aparece unas 10 veces y articula la exhortación."
+    },
+    {
+      "semana": 15,
+      "pregunta": "El himno de 2:6-11 sirve para:",
+      "opciones": [
+        "Decorar la carta",
+        "Explicar el «mismo pensar» y fundar la exhortación",
+        "Negar la encarnación",
+        "Cerrar la carta"
+      ],
+      "correcta": 1,
+      "explicacion": "2:5 presenta el patrón; el himno lo despliega."
+    },
+    {
+      "semana": 16,
+      "pregunta": "El primer paso del checklist integrado es:",
+      "opciones": [
+        "Aplicar a la vida",
+        "Leer el pasaje completo en griego, en voz alta",
+        "Buscar sermones",
+        "Traducir con software"
+      ],
+      "correcta": 1,
+      "explicacion": "Primero el texto completo; la herramienta desordena el orden."
+    },
+    {
+      "semana": 16,
+      "pregunta": "Al clasificar ὑπάρχων (2:6) el intérprete debe:",
+      "opciones": [
+        "Ignorar el contexto",
+        "Preguntar qué aporta al verbo principal",
+        "Traducirlo siempre como «es»",
+        "Convertirlo en sustantivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Función antes que etiqueta."
+    }
+  ]
+}

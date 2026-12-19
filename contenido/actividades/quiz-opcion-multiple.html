@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Quiz de opción múltiple · Griego III</title>
+<meta name="description" content="Banco de 32 preguntas de todo el curso. Se extraen 10 al azar con feedback inmediato, barra de progreso y puntuación final.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Quiz de opción múltiple">
+  <header class="act-header">
+    <h1>Quiz de opción múltiple</h1>
+    <p class="act-desc">Banco de 32 preguntas de todo el curso. Se extraen 10 al azar con feedback inmediato, barra de progreso y puntuación final.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel" id="qz-zona" aria-live="polite"></section>
+<div style="background:#eef2f7;border-radius:999px;height:12px;overflow:hidden;margin:.6rem 0">
+  <div id="qz-barra" style="height:100%;width:0;background:#c9a227;transition:width .3s"></div>
+</div>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var BANCO = [{"t": "En «δοῦλοι Χριστοῦ Ἰησοῦ» (1:1), Χριστοῦ Ἰησοῦ está en:", "o": ["Nominativo", "Genitivo", "Dativo", "Vocativo"], "r": 1, "e": "Genitivo que describe a los nominativos δοῦλοι: «siervos de Cristo Jesús».", "s": 1}, {"t": "El dativo en «χάρις ὑμῖν» (1:2) expresa:", "o": ["El agente de la acción", "El destinatario o beneficiario", "El tiempo de la acción", "La comparación"], "r": 1, "e": "Dativo de destinatario: la gracia se dirige «a ustedes».", "s": 1}, {"t": "En «ἡ ἀγάπη ὑμῶν» (1:9), ὑμῶν expresa:", "o": ["Genitivo objetivo: amor hacia ustedes", "Genitivo subjetivo: el amor que ustedes tienen", "Posesión de un objeto", "Tiempo"], "r": 1, "e": "El contexto pide que ese amor crezca en conocimiento: es el amor que ellos dan.", "s": 2}, {"t": "«ἄχρι ἡμέρας Χριστοῦ» (1:6) contiene un genitivo:", "o": ["Aposicional que identifica el día", "Plural con artículo", "De comparación", "De agente con ὑπό"], "r": 0, "e": "El día ES de Cristo; frase propia de Filipenses (1:6, 10; 2:16).", "s": 2}, {"t": "«ἐν ὅλῳ τῷ πραιτωρίῳ» (1:13) es dativo:", "o": ["De interés", "Locativo", "De comparación", "De posesión"], "r": 1, "e": "Locativo/esfera: «en todo el pretorio».", "s": 3}, {"t": "Según la hipótesis más común, Pablo escribió Filipenses desde:", "o": ["Corinto", "Éfeso", "Roma", "Antioquía"], "r": 2, "e": "Guardia pretoriana (1:13) y «casa del César» (4:22) apoyan Roma; se discuten Cesarea y Éfeso.", "s": 3}, {"t": "En «τὸ ζῆν Χριστός» (1:21), Χριστός es:", "o": ["Sujeto", "Predicado nominativo", "Vocativo", "Genitivo"], "r": 1, "e": "Construcción equativa: «el vivir es Cristo»; el énfasis cae sobre Χριστός.", "s": 4}, {"t": "«τὸ ἀναλῦσαι» (1:23) funciona como:", "o": ["Sujeto de ἔχω", "Objeto directo de ἔχω (tener el deseo)", "Vocativo", "Adverbio"], "r": 1, "e": "«Tengo el deseo de partir»: objeto del infinitivo articular.", "s": 4}, {"t": "πολιτεύεσθε (1:27) evoca:", "o": ["Un término comercial", "La vida cívica de la colonia", "Un término militar", "Un término sacrificial"], "r": 1, "e": "Léxico cívico; cf. πολίτευμα 3:20.", "s": 5}, {"t": "En 1:29, el sufrimiento «fue concedido» (ἐχαρίσθη):", "o": ["Como castigo", "Como gracia, junto con creer", "Como opcional", "Solo para los apóstoles"], "r": 1, "e": "El mismo verbo de la gracia rige creer y padecer.", "s": 5}, {"t": "Las cuatro εἴ de 2:1 son condicionales:", "o": ["De segunda clase", "De primera clase", "De tercera clase", "De cuarta clase"], "r": 1, "e": "εἰ + indicativo: supuestos aceptados para el argumento.", "s": 6}, {"t": "«ἐὰν δὲ τὸ ζῆν ἐν σαρκί» (1:22) es condicional de:", "o": ["Primera", "Segunda", "Tercera", "Cuarta"], "r": 2, "e": "ἐάν + subjuntivo: supuesto futuro probable.", "s": 6}, {"t": "ὑπάρχων (2:6) es participio:", "o": ["Adjetival atributivo", "Adverbial concesivo", "Sustantivado", "Imperativo"], "r": 1, "e": "«Aunque existiendo en forma de Dios»: concesivo.", "s": 7}, {"t": "El matiz de λαβών (2:7) es:", "o": ["Concesivo", "De medio / manera", "Causal", "Temporal posterior"], "r": 1, "e": "Define la manera de la kenosis: tomando forma de siervo.", "s": 7}, {"t": "El aspecto del perfecto expresa:", "o": ["Acción futura", "Acción en curso", "Estado resultante de una acción pasada", "Mera probabilidad"], "r": 2, "e": "Ocurrió y su efecto permanece.", "s": 8}, {"t": "ὑπερύψωσεν (2:9) es:", "o": ["Presente", "Aoristo", "Perfecto", "Pluscuamperfecto"], "r": 1, "e": "Aoristo activo: el acto de exaltar como un todo.", "s": 8}, {"t": "κατεργάζεσθε (2:12) es:", "o": ["Aoristo activo", "Presente medio / deponente", "Perfecto pasivo", "Pluscuamperfecto"], "r": 1, "e": "Presente: proceso continuo; forma deponente.", "s": 9}, {"t": "El agente en voz pasiva se expresa normalmente con:", "o": ["ἐν + dativo", "ὑπό + genitivo", "μετά + genitivo", "εἰς + acusativo"], "r": 1, "e": "ὑπό + genitivo; el medio con διά + genitivo; el instrumento con dativo.", "s": 9}, {"t": "διά + genitivo expresa:", "o": ["Causa", "Medio", "Después de", "A pesar de"], "r": 1, "e": "Causa = διά + acusativo; medio = διά + genitivo.", "s": 10}, {"t": "ὅστις en 2:20 aporta matiz:", "o": ["Demostrativo lejano", "Cualitativo («de la clase que»)", "Interrogativo", "Posesivo"], "r": 1, "e": "Nadie de la clase que genuinamente se preocupe por ustedes.", "s": 10}, {"t": "El debate πίστις Χριστοῦ (3:9) gira sobre si el genitivo es:", "o": ["De tiempo o de lugar", "Subjetivo u objetivo", "Posesivo o aposicional", "De agente con ὑπό"], "r": 1, "e": "¿La fe que Cristo tiene (fidelidad) o la fe que se tiene en Cristo?", "s": 11}, {"t": "«ἐπὶ τῇ πίστει» (3:9) usa el dativo como:", "o": ["Instrumento material", "Base o fundamento", "Tiempo", "Compañía"], "r": 1, "e": "La justicia de Dios «basada en» la fe.", "s": 11}, {"t": "τετέλεσμαι (3:12) expresa:", "o": ["Acción futura", "Acción momentánea", "Estado resultante presente", "Mandato"], "r": 2, "e": "Perfecto pasivo: «estoy ya perfeccionado» (y Pablo lo niega).", "s": 12}, {"t": "El pluscuamperfecto en griego:", "o": ["Es muy frecuente", "Indica un estado en el pasado", "Solo aparece en vocativo", "Reemplaza al aoristo"], "r": 1, "e": "Estado anterior a otro punto del pasado; raro en el NT.", "s": 12}, {"t": "En 4:2, Pablo exhorta a:", "o": ["Pedro y Juan", "Euodia y Síntique a pensar lo mismo", "Solo a los epíscopos", "Al carcelero"], "r": 1, "e": "Dos mujeres líderes de la comunidad; cf. 4:3 (αἵτινες).", "s": 13}, {"t": "«γνήσιε σύζυγε» (4:3) probablemente designa:", "o": ["Un colaborador fiel de yugo", "Un hijo pequeño", "Un enemigo interno", "Un procónsul"], "r": 0, "e": "El sentido básico es «compañero de yunta»; el destinatario exacto se debate.", "s": 13}, {"t": "La regla de Granville Sharp implica que τῷ θεῷ καὶ πατρὶ (4:20) designa:", "o": ["Dos personas distintas", "Una sola persona (el Dios y Padre)", "Una ciudad", "Un título imperial"], "r": 1, "e": "Artículo + sustantivo + καί + sustantivo singular personal = mismo referente.", "s": 14}, {"t": "«ὅμως καλῶς ἐποιήσατε» (4:14): ὅμως introduce:", "o": ["Causa", "Contraste («sin embargo»)", "Propósito", "Tiempo"], "r": 1, "e": "«Sin embargo, hicieron bien en participar».", "s": 14}, {"t": "El verbo que sirve de espina dorsal a Filipenses es:", "o": ["φρονέω (pensar, tener actitud)", "γράφω (escribir)", "βαπτίζω", "λατρεύω"], "r": 0, "e": "Aparece unas 10 veces y articula la exhortación.", "s": 15}, {"t": "El himno de 2:6-11 sirve para:", "o": ["Decorar la carta", "Explicar el «mismo pensar» y fundar la exhortación", "Negar la encarnación", "Cerrar la carta"], "r": 1, "e": "2:5 presenta el patrón; el himno lo despliega.", "s": 15}, {"t": "El primer paso del checklist integrado es:", "o": ["Aplicar a la vida", "Leer el pasaje completo en griego, en voz alta", "Buscar sermones", "Traducir con software"], "r": 1, "e": "Primero el texto completo; la herramienta desordena el orden.", "s": 16}, {"t": "Al clasificar ὑπάρχων (2:6) el intérprete debe:", "o": ["Ignorar el contexto", "Preguntar qué aporta al verbo principal", "Traducirlo siempre como «es»", "Convertirlo en sustantivo"], "r": 1, "e": "Función antes que etiqueta.", "s": 16}];
+var preguntas = [], act = 0, aciertos = 0, respondidas = 0;
+
+function barajar(a) {
+  var x = a.slice();
+  for (var i = x.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = x[i]; x[i] = x[j]; x[j] = t;
+  }
+  return x;
+}
+function escapar(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function iniciar() {
+  preguntas = barajar(BANCO).slice(0, 10);
+  act = 0; aciertos = 0; respondidas = 0;
+  document.getElementById('act-resultado').innerHTML = '';
+  pintar();
+}
+
+function pintar() {
+  if (act >= preguntas.length) { finalizar(); return; }
+  var q = preguntas[act];
+  var ops = q.o.map(function (t, i) { return { t: t, ok: i === q.r }; });
+  ops = barajar(ops);
+  var html = '<h2 style="font-size:1.1rem">Pregunta ' + (act + 1) + ' de 10' +
+    ' <span class="badge">Semana ' + q.s + '</span></h2>' +
+    '<p style="font-weight:600">' + escapar(q.t) + '</p><div class="qz-ops" style="display:grid;gap:.5rem">';
+  ops.forEach(function (o, k) {
+    html += '<button type="button" data-k="' + k + '" class="qz-op">' + escapar(o.t) + '</button>';
+  });
+  html += '</div><div id="qz-fb" class="panel" hidden></div>' +
+    '<div class="act-bar"><button type="button" id="qz-next" hidden class="btn-acento">Siguiente ▶</button></div>';
+  var zona = document.getElementById('qz-zona');
+  zona.innerHTML = html;
+  document.getElementById('qz-barra').style.width = (respondidas * 10) + '%';
+  Array.prototype.forEach.call(zona.querySelectorAll('.qz-op'), function (b) {
+    b.addEventListener('click', function () { responder(parseInt(this.dataset.k, 10), ops); });
+  });
+  document.getElementById('qz-next').addEventListener('click', function () {
+    act++; pintar();
+  });
+}
+
+function responder(k, ops) {
+  respondidas++;
+  var q = preguntas[act];
+  var correcto = ops[k].ok;
+  if (correcto) aciertos++;
+  Array.prototype.forEach.call(document.querySelectorAll('.qz-op'), function (b, i) {
+    b.disabled = true;
+    if (ops[i].ok) b.classList.add('correcto');
+  });
+  if (!correcto) document.querySelectorAll('.qz-op')[k].classList.add('incorrecto');
+  var fb = document.getElementById('qz-fb');
+  fb.hidden = false;
+  fb.innerHTML = (correcto ? '<span class="correcto">✔ Correcto.</span> ' :
+    '<span class="incorrecto">✘ Incorrecto.</span> ') + escapar(q.e);
+  document.getElementById('qz-next').hidden = false;
+  document.getElementById('act-score').textContent =
+    'Puntuación parcial: ' + aciertos + '/' + respondidas;
+  document.getElementById('qz-barra').style.width = (respondidas * 10) + '%';
+}
+
+function finalizar() {
+  var pct = aciertos * 10;
+  try {
+    localStorage.setItem('g3:actividad:quiz-opcion-multiple',
+      JSON.stringify({ fecha: new Date().toISOString(), aciertos: aciertos, total: 10 }));
+  } catch (e) {}
+  document.getElementById('qz-zona').innerHTML = '';
+  document.getElementById('act-resultado').innerHTML =
+    '<div class="final"><strong>Puntuación final: ' + aciertos + '/10 (' + pct + '%)</strong><br>' +
+    (pct >= 80 ? '¡Excelente! Está listo para el examen seccional.' :
+     pct >= 60 ? 'Bien. Repase las semanas de las preguntas falladas.' :
+     'Recomendación: relea las lecciones y repase el vocabulario.') + '<br>' +
+    '<button type="button" onclick="iniciar()">Reintentar</button></div>';
+  document.getElementById('act-score').textContent = 'Puntuación final: ' + aciertos + '/10';
+}
+window.iniciar = iniciar;
+
+document.getElementById('btn-reiniciar').addEventListener('click', iniciar);
+iniciar();
+
+</script>
+</body>
+</html>

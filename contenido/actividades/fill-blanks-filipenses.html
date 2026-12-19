@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Rellenar espacios: el himno de Filipenses 2:5-11 · Griego III</title>
+<meta name="description" content="Complete la traducción del himno cristológico con 10 espacios; validación tolerante (sin distinguir mayúsculas ni acentos) y pistas por campo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Rellenar espacios: el himno de Filipenses 2:5-11">
+  <header class="act-header">
+    <h1>Rellenar espacios: el himno de Filipenses 2:5-11</h1>
+    <p class="act-desc">Complete la traducción del himno cristológico con 10 espacios; validación tolerante (sin distinguir mayúsculas ni acentos) y pistas por campo.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel">
+  <h2 style="font-size:1.05rem;margin:.2rem 0 .4rem">Texto griego de referencia — Filipenses 2:5-11 (NA28)</h2>
+  <p class="gr" style="font-size:1.05rem">Τοῦτο φρονεῖτε ἐν ὑμῖν ὃ καὶ ἐν Χριστῷ Ἰησοῦ, ὃς ἐν μορφῇ θεοῦ ὑπάρχων
+  οὐχ ἁρπαγμὸν ἡγήσατο τὸ εἶναι ἴσα θεῷ, ἀλλὰ ἑαυτὸν ἐκένωσεν μορφὴν δούλου λαβών,
+  ἐν ὁμοιώματι ἀνθρώπων γενόμενος· καὶ σχήματι εὑρεθεὶς ὡς ἄνθρωπος ἐταπείνωσεν ἑαυτὸν
+  γενόμενος ὑπήκοος μέχρι θανάτου, θανάτου δὲ σταυροῦ. διὸ καὶ ὁ θεὸς αὐτὸν ὑπερύψωσεν
+  καὶ ἐχαρίσατο αὐτῷ τὸ ὄνομα τὸ ὑπὲρ πᾶν ὄνομα…</p>
+</section>
+<section class="panel">
+  <h2 style="font-size:1.05rem;margin:.2rem 0 .4rem">Complete la traducción (10 espacios)</h2>
+  <p>Tolerante con mayúsculas y acentos. Use el botón «?» de cada espacio si necesita la pista.</p>
+  <p id="fb-texto" style="font-size:1.02rem;line-height:2.2"></p>
+  <div class="act-bar">
+    <button type="button" id="fb-check" class="btn-acento">Comprobar</button>
+    <button type="button" id="fb-pistas" class="btn-sec">Mostrar todas las pistas</button>
+  </div>
+</section>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var BLANCOS = [["existía", "ὑπάρχων: participio concesivo «aunque existía»"], ["forma", "μορφῇ: forma que expresa la naturaleza"], ["retener", "ἁρπαγμός: algo que se retiene a toda costa"], ["despojó", "ἐκένωσεν: se vació (kénosis)"], ["siervo", "μορφὴν δούλου: forma de siervo"], ["humilló", "ἐταπείνωσεν: aoristo de ἐταπείνωσεν"], ["obediente", "ὑπήκοος: obediente hasta la muerte"], ["cruz", "θανάτου δὲ σταυροῦ: muerte de cruz"], ["exaltó", "ὑπερύψωσεν: exaltó sobremanera"], ["Señor", "κύριος: el título que Israel rendía a YHWH"]];
+var respuestas = [];
+
+function normalizar(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function construir() {
+  var cont = document.getElementById('fb-texto');
+  cont.innerHTML = '';
+  respuestas = [];
+  var partes = [
+    '5 Tengan en ustedes este sentir que hubo también en Cristo Jesús: ',
+    '6 quien, aunque {0} en {1} de Dios, no consideró el ser igual a Dios como algo que {2} a toda costa, ',
+    '7 sino que se {3} de sí mismo tomando {1b} de {4}… hecho semejante a los hombres; y hallado en apariencia como hombre, ',
+    '8 se {5} a sí mismo, hecho {6} hasta la muerte, y muerte de {7}. ',
+    '9 Por eso también Dios lo {8} sobremanera y le concedió el nombre que es sobre todo nombre, ',
+    '11 para que toda lengua confiese que Cristo Jesús es {9}.'
+  ];
+  var html = partes[0];
+  html += partes[1].replace('{0}', inp(0)).replace('{1}', inp(1)).replace('{2}', inp(2));
+  html += partes[2].replace('{3}', inp(3)).replace('{1b}', '<em>forma</em>').replace('{4}', inp(4));
+  html += partes[3].replace('{5}', inp(5)).replace('{6}', inp(6)).replace('{7}', inp(7));
+  html += partes[4].replace('{8}', inp(8));
+  html += partes[5].replace('{9}', inp(9));
+  cont.innerHTML = html;
+  document.getElementById('act-resultado').innerHTML = '';
+  actualizar();
+}
+
+function inp(i) {
+  var b = BLANCOS[i];
+  var html = '<span class="fb-item" style="white-space:nowrap">' +
+    '<input type="text" id="fb-in-' + i + '" data-i="' + i + '" ' +
+    'aria-label="Espacio ' + (i + 1) + '" autocomplete="off" ' +
+    'style="width:9.5rem;padding:.3rem .5rem;border:1.5px solid #1a3a5c;border-radius:6px;font-size:1rem"> ' +
+    '<button type="button" class="fb-pista" data-i="' + i + '" ' +
+    'title="Pista" aria-label="Pista del espacio ' + (i + 1) + '">?</button>' +
+    '<span class="fb-hint" id="fb-hint-' + i + '" hidden style="font-size:.85rem;color:#a66a00"> (' +
+    b[1] + ')</span></span>';
+  return html;
+}
+
+function wire() {
+  Array.prototype.forEach.call(document.querySelectorAll('.fb-pista'), function (b) {
+    b.addEventListener('click', function () {
+      var i = this.dataset.i;
+      var h = document.getElementById('fb-hint-' + i);
+      h.hidden = !h.hidden;
+    });
+  });
+  document.getElementById('fb-check').addEventListener('click', comprobar);
+  document.getElementById('fb-pistas').addEventListener('click', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.fb-hint'), function (h) { h.hidden = false; });
+  });
+  document.getElementById('btn-reiniciar').addEventListener('click', construir);
+}
+
+function comprobar() {
+  var ok = 0;
+  BLANCOS.forEach(function (b, i) {
+    var inp = document.getElementById('fb-in-' + i);
+    var bien = normalizar(inp.value) === normalizar(b[0]);
+    inp.style.borderColor = bien ? '#2e7d32' : '#b02a37';
+    inp.style.background = bien ? '#eaf5ea' : '#fbeaeb';
+    if (bien) ok++;
+  });
+  try {
+    localStorage.setItem('g3:actividad:fill-blanks-filipenses',
+      JSON.stringify({ fecha: new Date().toISOString(), aciertos: ok, total: BLANCOS.length }));
+  } catch (e) {}
+  actualizar(ok);
+}
+
+function actualizar(ok) {
+  document.getElementById('act-score').textContent = ok === undefined ?
+    'Espacios: ' + BLANCOS.length :
+    'Resultado: ' + ok + '/' + BLANCOS.length;
+  if (ok !== undefined) {
+    document.getElementById('act-resultado').innerHTML =
+      '<div class="final"><strong>' + ok + '/' + BLANCOS.length + ' espacios correctos</strong><br>' +
+      (ok === BLANCOS.length ? '¡Traducción dominada! Revise ahora las funciones de cada participio.' :
+       'Corrija los espacios marcados en rojo con ayuda de las pistas.') + '<br>' +
+      '<button type="button" onclick="construir()">Reintentar</button></div>';
+  }
+}
+
+construir();
+wire();
+
+</script>
+</body>
+</html>

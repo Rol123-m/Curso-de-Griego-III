@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Comparador de interpretaciones · Griego III</title>
+<meta name="description" content="Tableta comparativa de los debates exegéticos clave de Filipenses (μορφή, ἁρπαγμός, κένωσις, πίστις Χριστοῦ, τὸ πολίτευμα…), con filtros por tema y evaluación gramatical de cada postura.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+
+.cp-card{border:1px solid #dee2e6;border-radius:12px;margin:.7rem 0;overflow:hidden;background:#fff}
+.cp-cab{background:#1a3a5c;color:#fff;padding:.5rem .9rem;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.cp-cab h2{color:#fff;font-size:1.02rem;margin:0}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:0}
+.cp-celda{padding:.7rem .9rem;border-top:1px solid #dee2e6;font-size:.92rem}
+.cp-celda h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .3rem;color:#51606f}
+.cp-celda.resaltada{background:#fbf5e3}
+.cp-celda .gram{background:#eaf5ea}
+@media(max-width:768px){.cp-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Comparador de interpretaciones">
+  <header class="act-header">
+    <h1>Comparador de interpretaciones</h1>
+    <p class="act-desc">Tableta comparativa de los debates exegéticos clave de Filipenses (μορφή, ἁρπαγμός, κένωσις, πίστις Χριστοῦ, τὸ πολίτευμα…), con filtros por tema y evaluación gramatical de cada postura.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="act-bar">
+  <label for="cp-filtro">Tema:</label>
+  <select id="cp-filtro" style="padding:.4rem .6rem;border:1.5px solid #1a3a5c;border-radius:8px">
+    <option value="todos">Todos</option>
+    <option value="Cristológico">Cristológicos</option>
+    <option value="Soteriológico">Soteriológicos</option>
+    <option value="Eclesiológico">Eclesiológicos</option>
+  </select>
+  <label><input type="checkbox" id="cp-resaltar"> Resaltar diferencias</label>
+</section>
+<section id="cp-zona" aria-live="polite"></section>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var DEBATES = [["μορφή (2:6)", "Cristológico", "«Forma» como mera apariencia externa de Dios.", "«Forma» que expresa la naturaleza esencial (antítesis con μορφὴν δούλου).", "El paralelo μορφή (v. 6-7) frente a σχῆμα (v. 8) apoya la lectura esencial: la forma de Dios no es simple apariencia."], ["ἁρπαγμός (2:6)", "Cristológico", "«Algo que debía obtener» (res rara).", "«Algo que debía retener» (res rapta).", "ἀλλά conecta hacia atrás (no lo retuvo, sino que se despojó): la sintaxis favorece la «retención»."], ["κένωσις (2:7)", "Cristológico", "Vaciamiento de atributos divinos (kenosis sustitutiva).", "Vaciamiento por encarnación: tomar forma de siervo.", "El participio λαβών (medio) define el cómo: tomar, no perder; el himno culmina en exaltación (2:9)."], ["τὸ εἶναι ἴσα θεῷ (2:6)", "Cristológico", "«Ser igual a Dios» (igualdad de condición).", "«Ser como Dios» (ἴσα neutro plural, adverbial).", "Ambas lecturas mantienen la igualdad con Dios; el punto central gramatical es el infinitivo articular objeto de ἡγήσατο."], ["πίστις Χριστοῦ (3:9)", "Soteriológico", "«La fe (fidelidad) de Cristo»: genitivo subjetivo.", "«La fe en Cristo»: genitivo objetivo.", "Genitivo anártrico; ἐπὶ τῇ πίστει (9b) pone la fe humana como base. La gramática admite ambas; el contexto (2:8) apoya la subjetiva para muchos exegetas."], ["λειτουργία τῆς πίστεως (2:17)", "Eclesiológico", "«El servicio prestado A la fe de ustedes» (objetivo).", "«El sacrificio que su fe OFRECE» (subjetivo).", "Ambas encajan; el paralelo con ἐπὶ τῇ θυσίᾳ inclina hacia el genitivo subjetivo."], ["τὸ πολίτευμα (3:20)", "Eclesiológico", "«Ciudadanía» futura que el creyente espera.", "«Ciudadanía» que YA existe (ὑπάρχει).", "ὑπάρχει en presente indica existencia actual: el status de 3:20 funda la conducta de 1:27."]];
+
+function construir() {
+  var zona = document.getElementById('cp-zona');
+  var filtro = document.getElementById('cp-filtro').value;
+  var resaltar = document.getElementById('cp-resaltar').checked;
+  var html = '';
+  var visibles = 0;
+  DEBATES.forEach(function (d) {
+    if (filtro !== 'todos' && d[1] !== filtro) return;
+    visibles++;
+    var clsA = resaltar ? 'cp-celda resaltada' : 'cp-celda';
+    html += '<div class="cp-card"><div class="cp-cab"><h2>' + d[0] + '</h2>' +
+      '<span class="badge" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff">' +
+      d[1] + '</span></div><div class="cp-grid">' +
+      '<div class="' + clsA + '"><h3>Interpretación A</h3>' + d[2] + '</div>' +
+      '<div class="' + clsA + '"><h3>Interpretación B</h3>' + d[3] + '</div>' +
+      '<div class="cp-celda gram"><h3>¿Qué dice la gramática?</h3>' + d[4] + '</div>' +
+      '</div></div>';
+  });
+  zona.innerHTML = html || '<p class="panel">No hay debates para este filtro.</p>';
+  document.getElementById('act-score').textContent = 'Debates visibles: ' + visibles;
+}
+
+document.getElementById('cp-filtro').addEventListener('change', construir);
+document.getElementById('cp-resaltar').addEventListener('change', construir);
+document.getElementById('btn-reiniciar').addEventListener('click', function () {
+  document.getElementById('cp-filtro').value = 'todos';
+  document.getElementById('cp-resaltar').checked = false;
+  construir();
+});
+construir();
+
+</script>
+</body>
+</html>

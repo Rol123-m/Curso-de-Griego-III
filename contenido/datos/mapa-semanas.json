@@ -1,0 +1,214 @@
+{
+  "curso": "Griego III: Sintaxis y Exégesis del Nuevo Testamento",
+  "total_semanas": 16,
+  "semanas": [
+    {
+      "semana": 1,
+      "titulo": "Método sintáctico y el sistema de casos",
+      "texto": "Filipenses 1:1–2",
+      "unidad": "Unidad I. Introducción y capítulo 1",
+      "leccion_html": "/lecciones/semana-01-metodo-sintactico-casos.html",
+      "pptx": "/presentaciones/01-semana-metodo-casos.pptx",
+      "actividades": [
+        "/actividades/linea-tiempo-filipos.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-1:completed"
+    },
+    {
+      "semana": 2,
+      "titulo": "Genitivo adjetival: posesión, origen, subjetivo y objetivo",
+      "texto": "Filipenses 1:3–11",
+      "unidad": "Unidad I. Introducción y capítulo 1",
+      "leccion_html": "/lecciones/semana-02-genitivo-adjetival.html",
+      "pptx": "/presentaciones/02-semana-genitivo-adjetival.pptx",
+      "actividades": [
+        "/actividades/drag-drop-casos.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-2:completed"
+    },
+    {
+      "semana": 3,
+      "titulo": "El dativo: interés, referencia, medio, locativo y asociativo",
+      "texto": "Filipenses 1:12–18",
+      "unidad": "Unidad I. Introducción y capítulo 1",
+      "leccion_html": "/lecciones/semana-03-dativo.html",
+      "pptx": "/presentaciones/03-semana-dativo.pptx",
+      "actividades": [
+        "/actividades/matching-categorias-sintacticas.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-3:completed"
+    },
+    {
+      "semana": 4,
+      "titulo": "Acusativo e infinitivo articular: el dilema de Pablo",
+      "texto": "Filipenses 1:19–26",
+      "unidad": "Unidad I. Introducción y capítulo 1",
+      "leccion_html": "/lecciones/semana-04-acusativo-infinitivo-articular.html",
+      "pptx": "/presentaciones/04-semana-acusativo-infinitivos.pptx",
+      "actividades": [
+        "/actividades/fill-blanks-filipenses.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-4:completed"
+    },
+    {
+      "semana": 5,
+      "titulo": "El artículo y su ausencia; los adjetivos",
+      "texto": "Filipenses 1:27–30",
+      "unidad": "Unidad I. Introducción y capítulo 1",
+      "leccion_html": "/lecciones/semana-05-articulo-adjetivos.html",
+      "pptx": "/presentaciones/05-semana-articulo-adjetivos.pptx",
+      "actividades": [
+        "/actividades/quiz-opcion-multiple.html"
+      ],
+      "examen": "Examen I",
+      "clave_progreso": "g3:semana-5:completed"
+    },
+    {
+      "semana": 6,
+      "titulo": "Condicionales, subjuntivo y cláusulas con ἵνα",
+      "texto": "Filipenses 2:1–4",
+      "unidad": "Unidad II. Cristo como modelo",
+      "leccion_html": "/lecciones/semana-06-condicionales-subjuntivo.html",
+      "pptx": "/presentaciones/06-semana-condicionales-subjuntivo.pptx",
+      "actividades": [
+        "/actividades/verdadero-falso-feedback.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-6:completed"
+    },
+    {
+      "semana": 7,
+      "titulo": "Participios y el himno cristológico (2:5-8)",
+      "texto": "Filipenses 2:5–8",
+      "unidad": "Unidad II. Cristo como modelo",
+      "leccion_html": "/lecciones/semana-07-participios-himno.html",
+      "pptx": "/presentaciones/07-semana-participios-himno.pptx",
+      "actividades": [
+        "/actividades/identificador-participios.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-7:completed"
+    },
+    {
+      "semana": 8,
+      "titulo": "Tiempo y aspecto: aoristo, presente, perfecto (2:9-11)",
+      "texto": "Filipenses 2:9–11",
+      "unidad": "Unidad II. Cristo como modelo",
+      "leccion_html": "/lecciones/semana-08-tiempo-aspecto-verbal.html",
+      "pptx": "/presentaciones/08-semana-tiempo-aspecto.pptx",
+      "actividades": [
+        "/actividades/comparador-interpretaciones.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-8:completed"
+    },
+    {
+      "semana": 9,
+      "titulo": "Voz (activa, media, pasiva) e imperativo (2:12-18)",
+      "texto": "Filipenses 2:12–18",
+      "unidad": "Unidad II. Cristo como modelo",
+      "leccion_html": "/lecciones/semana-09-voz-imperativo.html",
+      "pptx": "/presentaciones/09-semana-voz-imperativo.pptx",
+      "actividades": [
+        "/actividades/mapa-mental-sintaxis.html"
+      ],
+      "examen": "Examen II",
+      "clave_progreso": "g3:semana-9:completed"
+    },
+    {
+      "semana": 10,
+      "titulo": "Preposiciones y pronombres (2:19-30)",
+      "texto": "Filipenses 2:19–30",
+      "unidad": "Unidad II. Cristo como modelo",
+      "leccion_html": "/lecciones/semana-10-preposiciones-pronombres.html",
+      "pptx": "/presentaciones/10-semana-preposiciones-pronombres.pptx",
+      "actividades": [
+        "/actividades/buscador-pasajes-biblicos.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-10:completed"
+    },
+    {
+      "semana": 11,
+      "titulo": "Genitivo avanzado y justificación por la fe (3:1-11)",
+      "texto": "Filipenses 3:1–11",
+      "unidad": "Unidad III. Modelos, justicia y meta",
+      "leccion_html": "/lecciones/semana-11-genitivo-avanzado-justificacion.html",
+      "pptx": "/presentaciones/11-semana-genitivo-avanzado.pptx",
+      "actividades": [
+        "/actividades/arbol-decision-genitivo.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-11:completed"
+    },
+    {
+      "semana": 12,
+      "titulo": "Perfecto, pluscuamperfecto y cláusulas relativas (3:12-21)",
+      "texto": "Filipenses 3:12–21",
+      "unidad": "Unidad III. Modelos, justicia y meta",
+      "leccion_html": "/lecciones/semana-12-perfecto-pluscuamperfecto.html",
+      "pptx": "/presentaciones/12-semana-perfecto-pluscuamperfecto.pptx",
+      "actividades": [
+        "/actividades/flashcards-vocabulario.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-12:completed"
+    },
+    {
+      "semana": 13,
+      "titulo": "Infinitivos y cláusulas de contenido (4:1-9)",
+      "texto": "Filipenses 4:1–9",
+      "unidad": "Unidad III. Modelos, justicia y meta",
+      "leccion_html": "/lecciones/semana-13-infinitivos-clausulas-contenido.html",
+      "pptx": "/presentaciones/13-semana-infinitivos-clausulas.pptx",
+      "actividades": [
+        "/actividades/estudio-caso-exegetico.html"
+      ],
+      "examen": "Examen III",
+      "clave_progreso": "g3:semana-13:completed"
+    },
+    {
+      "semana": 14,
+      "titulo": "Conjunciones, partículas y Granville Sharp (4:10-23)",
+      "texto": "Filipenses 4:10–23",
+      "unidad": "Unidad IV. Cierre y síntesis",
+      "leccion_html": "/lecciones/semana-14-conjunciones-particulas-gsharp.html",
+      "pptx": "/presentaciones/14-semana-conjunciones-particulas.pptx",
+      "actividades": [
+        "/actividades/estudio-caso-exegetico.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-14:completed"
+    },
+    {
+      "semana": 15,
+      "titulo": "Síntesis: flujo del argumento y teología de Filipenses",
+      "texto": "Filipenses completa",
+      "unidad": "Unidad IV. Cierre y síntesis",
+      "leccion_html": "/lecciones/semana-15-sintesis-teologia-filipenses.html",
+      "pptx": "/presentaciones/15-semana-sintesis-discurso.pptx",
+      "actividades": [
+        "/actividades/quiz-opcion-multiple.html"
+      ],
+      "examen": null,
+      "clave_progreso": "g3:semana-15:completed"
+    },
+    {
+      "semana": 16,
+      "titulo": "Integración y preparación del examen final",
+      "texto": "Filipenses completa",
+      "unidad": "Unidad IV. Cierre y síntesis",
+      "leccion_html": "/lecciones/semana-16-integracion-examen-final.html",
+      "pptx": "/presentaciones/16-semana-integracion.pptx",
+      "actividades": [
+        "/actividades/mapa-mental-sintaxis.html"
+      ],
+      "examen": "Examen final",
+      "clave_progreso": "g3:semana-16:completed"
+    }
+  ]
+}

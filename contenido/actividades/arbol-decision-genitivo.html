@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Árbol de decisión: ¿qué genitivo es? · Griego III</title>
+<meta name="description" content="Árbol interactivo de preguntas para clasificar genitivos con ejemplos de la Epístola a los Filipenses. Vuelva atrás para explorar otras rutas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Árbol de decisión: ¿qué genitivo es?">
+  <header class="act-header">
+    <h1>Árbol de decisión: ¿qué genitivo es?</h1>
+    <p class="act-desc">Árbol interactivo de preguntas para clasificar genitivos con ejemplos de la Epístola a los Filipenses. Vuelva atrás para explorar otras rutas.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel" id="ar-zona" aria-live="polite"></section>
+<div class="act-bar">
+  <button type="button" id="ar-back" class="btn-sec" hidden>◀ Volver atrás</button>
+</div>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var ARBOL = {"n": "q1", "q": "¿El genitivo está regido por una preposición (ἐκ, διά, ὑπέρ, ἐν…)?", "si": {"n": "r-prep", "r": "Genitivo preposicional.", "d": "La preposición aporta el matiz: ἐκ = fuente (ἐξ Ἑβραίων, 3:5); διά + gen. = medio (διὰ πίστεως, 3:9); ὑπέρ = a favor de (ὑπὲρ ἐμῶν, 4:10). Clasifique por la preposición y su caso."}, "no": {"n": "q2", "q": "¿El sustantivo regente es de acción y el genitivo nombra a quien REALIZA la acción implícita?", "si": {"n": "r-subj", "r": "Genitivo subjetivo.", "d": "Ejemplo: ἡ ἀγάπη ὑμῶν (1:9) — el amor que ustedes tienen; también la lectura subjetiva de διὰ πίστεως Χριστοῦ (3:9): la fe/fidelidad que Cristo ejerció."}, "no": {"n": "q3", "q": "¿Nombra a quien RECIBE la acción?", "si": {"n": "r-obj", "r": "Genitivo objetivo.", "d": "Ejemplos: γνώσεως Χριστοῦ (3:8) — conocer a Cristo; ἐπὶ πάσῃ τῇ μνείᾳ ὑμῶν (1:3) — Pablo los recuerda a ustedes."}, "no": {"n": "q4", "q": "¿El genitivo identifica o describe al regente (podría sustituirse por «que es»)?", "si": {"n": "r-apos", "r": "Genitivo aposicional o descriptivo.", "d": "Ejemplos: ἡμέρα Χριστοῦ (1:6) — el día que ES de Cristo; ἀπολογία καὶ βεβαιώσει τοῦ εὐαγγελίου (1:7); καρπὸν δικαιοσύνης (1:11)."}, "no": {"n": "q5", "q": "¿Expresa posesión o pertenencia (¿de quién es?)?", "si": {"n": "r-poses", "r": "Genitivo posesivo.", "d": "Ejemplo: ὧν τὰ ὀνόματα ἐν βίβλῳ ζωῆς (4:3) — los nombres DE ellos; τοῖς περὶ ὑμῶν (2:20) como genitivo con περί."}, "no": {"n": "r-otro", "r": "Fuente, parte o comparación (categorías finas de Wallace).", "d": "Ejemplos: ἐκ γένους Ἰσραήλ (3:5, fuente); φυλῆς Βενιαμίν (3:5, parte/aposicional); ὑπερέχοντας ἑαυτῶν (2:3, comparativo). Consulte Wallace §§ 16-24 antes de cerrar la clasificación."}}}}}};
+var camino = [];
+
+function pintar(nodo) {
+  var zona = document.getElementById('ar-zona');
+  document.getElementById('ar-back').hidden = (camino.length === 0);
+  if (nodo.q) {
+    zona.innerHTML = '<h2 style="font-size:1.1rem">Pregunta de decisión</h2>' +
+      '<p style="font-weight:600;font-size:1.05rem">' + nodo.q + '</p>' +
+      '<div class="act-bar"><button type="button" id="ar-si" class="btn-acento">Sí</button>' +
+      '<button type="button" id="ar-no">No</button></div>';
+    document.getElementById('ar-si').addEventListener('click', function () {
+      camino.push(nodo); pintar(nodo.si);
+    });
+    document.getElementById('ar-no').addEventListener('click', function () {
+      camino.push(nodo); pintar(nodo.no);
+    });
+  } else {
+    zona.innerHTML = '<div class="final" style="margin-top:0"><strong>' + nodo.r + '</strong>' +
+      '<p style="max-width:640px;margin:.6rem auto">' + nodo.d + '</p>' +
+      '<button type="button" onclick="reiniciarAr()">Clasificar otro genitivo</button></div>';
+    try {
+      localStorage.setItem('g3:actividad:arbol-genitivo',
+        JSON.stringify({ fecha: new Date().toISOString(), resultado: nodo.r }));
+    } catch (e) {}
+    document.getElementById('act-score').textContent = 'Clasificación: ' + nodo.r;
+  }
+}
+
+function reiniciarAr() { camino = []; pintar(ARBOL); document.getElementById('act-score').textContent = ''; }
+window.reiniciarAr = reiniciarAr;
+document.getElementById('ar-back').addEventListener('click', function () {
+  if (camino.length === 0) return;
+  var anterior = camino.pop();
+  pintar(anterior);
+});
+document.getElementById('btn-reiniciar').addEventListener('click', reiniciarAr);
+reiniciarAr();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Línea de tiempo de Filipos y la carta · Griego III</title>
+<meta name="description" content="Seis hitos interactivos: la ciudad, la colonia, la fundación de la iglesia, la prisión y carta, y su recepción. Pulse cada punto para ver el detalle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+
+.lt-linea{display:flex;overflow-x:auto;gap:.4rem;padding:.6rem 0 1rem}
+.lt-hito{flex:0 0 auto;min-width:9.5rem;text-align:center;background:none;border:none;color:#212529;padding:.4rem}
+.lt-hito .punto{width:1.1rem;height:1.1rem;border-radius:50%;background:#1a3a5c;margin:.3rem auto;border:3px solid #c9a227}
+.lt-hito.activo .punto{background:#c9a227;border-color:#1a3a5c}
+.lt-hito .fecha{font-weight:700;color:#1a3a5c;font-size:.85rem}
+.lt-hito .tit{font-size:.8rem}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Línea de tiempo de Filipos y la carta">
+  <header class="act-header">
+    <h1>Línea de tiempo de Filipos y la carta</h1>
+    <p class="act-desc">Seis hitos interactivos: la ciudad, la colonia, la fundación de la iglesia, la prisión y carta, y su recepción. Pulse cada punto para ver el detalle.</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="panel">
+  <div class="lt-linea" id="lt-linea" role="listbox" aria-label="Hitos de la historia de Filipos"></div>
+</section>
+<section class="panel" id="lt-detalle" aria-live="polite"></section>
+<div class="act-bar" style="justify-content:center">
+  <button type="button" id="lt-prev">◀ Hito anterior</button>
+  <button type="button" id="lt-next" class="btn-acento">Hito siguiente ▶</button>
+</div>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var HITOS = [["ca. 357 a.C.", "Fundación de Filipos", "Colonia de Tasos renombra Crenides como Φίλιπποι en honor a Filipo II de Macedonia. La cercanía de minas de oro y la vía Egnatia harán de la ciudad un cruce estratégico.", "Historia de la ciudad"], ["42 a.C.", "Batalla de Filipos", "Octavio y Antonio derrotan a Bruto y Casio. Tras la batalla, la ciudad recibe veteranos y su estatus cambia para siempre.", "Historia de la ciudad"], ["31 a.C.", "Colonia romana", "Octavio (Augusto) funda la colonia de veteranos Colonia Iulia Augusta Philippensis, con ius Italicum: ciudadanos romanos con orgullo cívico — el trasfondo de πολιτεύεσθε (1:27) y πολίτευμα (3:20).", "Historia de la ciudad"], ["ca. 49-50 d.C.", "Pablo funda la iglesia", "Segundo viaje misionero: visión macedonia, Lidia en el río, la esclava adivinadora, la cárcel y el carcelero (Hch. 16). La primera iglesia europea nace en Filipos.", "La iglesia"], ["ca. 60-62 d.C.", "Prisión y carta", "Hipótesis común: Roma (guardia pretoriana 1:13; «casa del César» 4:22); se discuten Cesarea (57-59) y Éfeso. Epafrodito lleva la ofrenda (2:25-30; 4:18), cae enfermo y vuelve con la carta.", "La carta"], ["s. II d.C.", "Circulación y uso litúrgico", "La carta se copia y lee en las iglesias; Policarpo escribe «A los Filipenses» (ca. 110 d.C.) y cita la carta de Pablo. El himno de 2:6-11 se usa en la liturgia cristiana temprana.", "Recepción"]];
+var actual = 0;
+
+function construir() {
+  var linea = document.getElementById('lt-linea');
+  linea.innerHTML = '';
+  HITOS.forEach(function (h, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'lt-hito'; b.setAttribute('role', 'option');
+    b.innerHTML = '<div class="fecha">' + h[0] + '</div><div class="punto"></div>' +
+      '<div class="tit">' + h[1] + '</div>';
+    b.addEventListener('click', function () { ir(i); });
+    linea.appendChild(b);
+  });
+  ir(0);
+}
+
+function ir(i) {
+  actual = Math.max(0, Math.min(HITOS.length - 1, i));
+  var h = HITOS[actual];
+  Array.prototype.forEach.call(document.querySelectorAll('.lt-hito'), function (b, k) {
+    b.classList.toggle('activo', k === actual);
+    b.setAttribute('aria-selected', k === actual ? 'true' : 'false');
+  });
+  document.getElementById('lt-detalle').innerHTML =
+    '<span class="badge">' + h[3] + '</span> <h2 style="font-size:1.15rem;margin:.4rem 0">' +
+    h[0] + ' — ' + h[1] + '</h2><p>' + h[2] + '</p>';
+  document.getElementById('act-score').textContent = 'Hito ' + (actual + 1) + ' de ' + HITOS.length;
+  try {
+    localStorage.setItem('g3:actividad:linea-tiempo',
+      JSON.stringify({ fecha: new Date().toISOString(), hito: h[1] }));
+  } catch (e) {}
+}
+window.construir = construir;
+
+document.getElementById('lt-prev').addEventListener('click', function () { ir(actual - 1); });
+document.getElementById('lt-next').addEventListener('click', function () { ir(actual + 1); });
+document.getElementById('btn-reiniciar').addEventListener('click', function () { ir(0); });
+construir();
+
+</script>
+</body>
+</html>

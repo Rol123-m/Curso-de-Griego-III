@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Curso Griego III: Sintaxis y Exégesis del NT — Seminario Teológico Bautista de Cuba Oriental">
+<title>Buscador de pasajes griegos · Griego III</title>
+<meta name="description" content="Buscador de los pasajes clave de Filipenses con notas sintácticas, filtro por semana y enlaces al texto griego (SBLGNT) e interlineal (BibleHub).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a3a5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700;900&display=swap' rel='stylesheet'>
+<style>
+:root {
+  --c-primario:#1a3a5c; --c-primario-osc:#12293f; --c-secundario:#c9a227;
+  --c-fondo:#f8f9fa; --c-texto:#212529; --c-acento:#2e7d32; --c-borde:#dee2e6;
+  --c-error:#b02a37; --f-tit:"Merriweather",Georgia,serif; --f-cue:"Inter","Segoe UI",Arial,sans-serif;
+  --f-gr:"Palatino Linotype","Gentium Plus","Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-fondo);color:var(--c-texto);font-family:var(--f-cue);line-height:1.65}
+h1,h2,h3{font-family:var(--f-tit);color:var(--c-primario);line-height:1.3}
+.gr{font-family:var(--f-gr);font-size:1.08em}
+:focus-visible{outline:3px solid var(--c-secundario);outline-offset:2px;border-radius:4px}
+button{font-family:var(--f-cue);font-size:.95rem;border:1px solid var(--c-primario);background:var(--c-primario);
+ color:#fff;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:var(--c-primario-osc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--c-primario)}
+.btn-acento{background:var(--c-acento);border-color:var(--c-acento)}
+.act{max-width:920px;margin:0 auto;padding:1.4rem 1.2rem 2rem;background:#fff;min-height:100vh}
+.act-header{border-bottom:3px solid var(--c-secundario);padding-bottom:1rem;margin-bottom:1.3rem}
+.act-header h1{margin:0 0 .4rem;font-size:1.55rem}
+.act-desc{color:#3b4653;margin:.2rem 0}
+.act-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+.act-score{font-weight:700;color:var(--c-primario)}
+.panel{border:1px solid var(--c-borde);border-radius:10px;padding:1rem 1.1rem;background:var(--c-fondo);margin:.8rem 0}
+.final{background:var(--c-primario);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;margin-top:1.2rem}
+.final button{margin-top:.7rem;background:var(--c-secundario);border-color:var(--c-secundario);color:#12293f;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--c-borde);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--c-primario);color:#fff}
+.act-footer{max-width:920px;margin:0 auto;padding:.8rem 1.2rem 1.6rem;font-size:.8rem;color:#5c6773;text-align:center}
+.badge{display:inline-block;background:#eef2f7;border:1px solid var(--c-borde);color:var(--c-primario);
+ border-radius:999px;font-size:.78rem;padding:.2rem .7rem}
+.correcto{color:var(--c-acento);font-weight:700}
+.incorrecto{color:var(--c-error);font-weight:700}
+@media (max-width:480px){.act{padding:1rem .8rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main class="act" aria-label="Buscador de pasajes griegos">
+  <header class="act-header">
+    <h1>Buscador de pasajes griegos</h1>
+    <p class="act-desc">Buscador de los pasajes clave de Filipenses con notas sintácticas, filtro por semana y enlaces al texto griego (SBLGNT) e interlineal (BibleHub).</p>
+    <div class="act-bar">
+      <button type="button" id="btn-reiniciar" class="btn-sec" title="Volver al estado inicial">Reiniciar actividad</button>
+      <span class="act-score" id="act-score" aria-live="polite"></span>
+    </div>
+  </header>
+
+<section class="act-bar">
+  <input type="search" id="bs-buscar" placeholder="Buscar por referencia o tema (p. ej. himno, dativo)…"
+   aria-label="Buscar pasaje" style="flex:1;min-width:200px;padding:.5rem .8rem;
+   border:1.5px solid #1a3a5c;border-radius:8px;font-size:.95rem">
+  <label for="bs-semana">Semana:</label>
+  <select id="bs-semana" style="padding:.4rem .6rem;border:1.5px solid #1a3a5c;border-radius:8px">
+    <option value="0">Todas</option>
+  </select>
+</section>
+<section class="panel" style="overflow-x:auto">
+  <table id="bs-tabla"><thead><tr><th>Referencia</th><th>Semana</th><th>Tema</th><th>Notas sintácticas</th>
+  <th>Griego online</th><th>Interlineal</th></tr></thead><tbody></tbody></table>
+</section>
+<p style="font-size:.88rem;color:#5c6773">Los enlaces abren el texto griego (SBLGNT en BibleGateway) y el
+interlineal con análisis morfológico (BibleHub) en una pestaña nueva.</p>
+
+  <footer class="act-panel" id="act-resultado" aria-live="polite"></footer>
+</main>
+<p class="act-footer">Griego III: Sintaxis y Exégesis del NT · Epístola a los Filipenses · Seminario Teológico Bautista de Cuba Oriental · Prof. Rolando Y. Desdín García · 2026–2027 · Uso educativo.</p>
+<script>
+"use strict";
+
+var PASAJES = [["Fil. 1:1-2", 1, "Saludo", "ἐπισκόποις καὶ διακόνοις; nominativos y dativos del saludo"], ["Fil. 1:3-11", 2, "Oración", "κοινωνία; genitivos subjetivo/objetivo; ἵνα + subj."], ["Fil. 1:6", 2, "Confianza", "πεποιθὼς (perfecto); ἡμέρα Χριστοῦ"], ["Fil. 1:12-18", 3, "Prisión", "προκοπή; πραιτώριον; motivos mixtos"], ["Fil. 1:19-26", 4, "Dilema", "τὸ ζῆν Χριστός; infinitivos articulares; σωτηρία"], ["Fil. 1:27-30", 5, "Ciudadanía", "πολιτεύεσθε; ἐχαρίσθη; ὑπὸ τῶν ἀντικειμένων"], ["Fil. 2:1-4", 6, "Unidad", "cuatro εἴ de 1.ª clase; ἵνα + subj. presente"], ["Fil. 2:5-8", 7, "Himno I", "ὑπάρχων, ἁρπαγμός, ἐκένωσεν, λαβών, ἐταπείνωσεν"], ["Fil. 2:9-11", 8, "Himno II", "ὑπερύψωσεν; κύριος (Colwell); Isa. 45:23"], ["Fil. 2:12-18", 9, "Obediencia", "κατεργάζεσθε; ὁ ἐνεργῶν; φωστῆρες; σπένδομαι"], ["Fil. 2:19-30", 10, "Modelos", "ἰσόψυχος; ὅστις; παραβολευσάμενος"], ["Fil. 3:1-11", 11, "Justicia", "πίστις Χριστοῦ; σκύβαλα; τοῦ γνῶναι αὐτόν"], ["Fil. 3:12-21", 12, "Meta", "τετέλεσμαι; πολίτευμα ὑπάρχει; σύμμορφον"], ["Fil. 4:1-9", 13, "Gozo y paz", "τὸ φρονεῖν; φρουρήσει; ὅσα ἐστὶν ἀληθῆ"], ["Fil. 4:10-23", 14, "Gratitud", "αὐτάρκης; δόσις/λήψις; Granville Sharp 4:20"], ["Fil. 1:21", 4, "Confesión", "Ἐμοὶ γὰρ τὸ ζῆν Χριστὸς καὶ τὸ ἀποθανεῖν κέρδος"], ["Fil. 2:3", 6, "Humildad", "ταπεινοφροσύνη; genitivo de comparación ἑαυτῶν"], ["Fil. 4:6-7", 13, "Oración", "γνωριζέσθω (imperativo pasivo); μετὰ εὐχαριστίας"]];
+
+function normalizar(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function construir() {
+  var sel = document.getElementById('bs-semana');
+  for (var i = 1; i <= 16; i++) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = 'Semana ' + i;
+    sel.appendChild(o);
+  }
+  pintar();
+  document.getElementById('bs-buscar').addEventListener('input', pintar);
+  sel.addEventListener('change', pintar);
+}
+
+function refUrl(ref, version) {
+  var q = 'Filipenses ' + ref.replace(/^Fil\.\s*/i, '');
+  return 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(q) +
+         '&version=' + version;
+}
+function hubUrl(ref) {
+  var m = ref.match(/^Fil\.\s*(\d+):(\d+)/);
+  if (!m) return 'https://biblehub.com/philippians/';
+  return 'https://biblehub.com/texts/philippians-' + m[1] + '-' + m[2] + '.htm';
+}
+
+function pintar() {
+  var term = normalizar(document.getElementById('bs-buscar').value);
+  var sem = parseInt(document.getElementById('bs-semana').value, 10);
+  var tb = document.querySelector('#bs-tabla tbody');
+  var html = '';
+  var visibles = 0;
+  PASAJES.forEach(function (p) {
+    if (sem > 0 && p[1] !== sem) return;
+    var texto = normalizar(p[0] + ' ' + p[2] + ' ' + p[3]);
+    if (term && texto.indexOf(term) === -1) return;
+    visibles++;
+    html += '<tr><td><strong>' + p[0] + '</strong></td><td>' + p[1] + '</td>' +
+      '<td>' + p[2] + '</td><td>' + p[3] + '</td>' +
+      '<td><a href="' + refUrl(p[0], 'SBLGNT') + '" target="_blank" rel="noopener">SBLGNT ↗</a> · ' +
+      '<a href="' + refUrl(p[0], 'RV1960') + '" target="_blank" rel="noopener">RV1960 ↗</a></td>' +
+      '<td><a href="' + hubUrl(p[0]) + '" target="_blank" rel="noopener">BibleHub ↗</a></td></tr>';
+  });
+  tb.innerHTML = html || '<tr><td colspan="6">Sin resultados.</td></tr>';
+  document.getElementById('act-score').textContent = 'Pasajes visibles: ' + visibles + '/' + PASAJES.length;
+}
+
+document.getElementById('btn-reiniciar').addEventListener('click', function () {
+  document.getElementById('bs-buscar').value = '';
+  document.getElementById('bs-semana').value = '0';
+  pintar();
+});
+construir();
+
+</script>
+</body>
+</html>
