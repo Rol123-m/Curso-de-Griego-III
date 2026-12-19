@@ -1752,3 +1752,43 @@ body:has(.gp-shell) .gp-top .gp-live{
   color:#eaf6fb!important;
   border:1px solid #ffffff45!important;
 }
+
+/* Campus Griego III: refinamiento visual y responsive */
+.gp-shell{width:100%;min-height:100vh;grid-template-columns:260px minmax(0,1fr);background:linear-gradient(145deg,#f4f8fb,#edf3f7)}
+.gp-main{min-width:0}.gp-content{width:100%;max-width:none;padding:clamp(20px,2.4vw,38px) clamp(18px,2.8vw,48px) 52px}
+.gp-unit{border:1px solid #dce6ed;border-radius:16px;box-shadow:0 5px 18px rgba(24,50,71,.055);transition:border-color .2s,box-shadow .2s}
+.gp-unit:hover{border-color:#b9cdd9;box-shadow:0 10px 26px rgba(24,50,71,.09)}
+.gp-unit-head{width:100%;min-height:82px;padding:17px 22px;gap:16px;border-radius:15px;text-align:left;cursor:pointer;touch-action:manipulation}
+.gp-unit-head:hover{background:#f7fafc}.gp-unit-head:focus-visible,.gp-resource button:focus-visible{outline:3px solid #d4a83c;outline-offset:3px}
+.gp-unit-num{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#e7f0f6,#f2f7fa);color:#1d5c7c;font-size:14px}
+.gp-unit-title b{font-size:14px;line-height:1.45;color:#1c3b51}.gp-unit-title small{font-size:11px;line-height:1.5;color:#708395}
+.gp-unit-progress{font-size:12px}.gp-resource-list{padding:12px 22px 18px 84px;background:linear-gradient(180deg,#fbfdfe,#fff)}
+.gp-resource{min-height:58px;padding:10px 8px;border-bottom:1px solid #eaf0f4;border-radius:9px;transition:background .18s}
+.gp-resource:hover{background:#f5f9fb}.gp-resource-info b{font-size:12px;line-height:1.45;color:#24455b}.gp-resource-info small{font-size:10px}
+.gp-resource .gp-secondary{font-size:11px;padding:10px 16px;min-height:38px}
+.gp-modal-backdrop{padding:clamp(0px,1.2vw,18px);background:rgba(8,25,39,.82);backdrop-filter:blur(9px);place-items:stretch}
+.gp-modal{width:100%;height:100%;max-width:none;max-height:none;min-height:0;border-radius:16px;box-shadow:0 28px 100px rgba(0,0,0,.32)}
+.gp-modal>header{min-height:66px;padding:12px 22px;gap:18px}.gp-modal>header small{font-size:10px;letter-spacing:1.4px}
+.gp-modal>header b{font-size:14px;line-height:1.35}.gp-modal>header span{font-size:11px}
+.gp-modal>header button{width:40px;height:40px;flex:none;font-size:25px}
+.gp-frame-wrap{flex:1 1 auto;min-height:0;overflow:hidden}.gp-frame-wrap iframe{display:block;width:100%;height:100%;min-height:0}
+.gp-modal>footer{min-height:64px;padding:10px 18px;gap:16px;font-size:11px}.gp-modal-actions{flex-wrap:wrap;justify-content:flex-end}
+.gp-modal-actions button,.gp-modal-actions a{min-height:38px;font-size:11px}
+@media(min-width:1500px){.gp-content{padding-left:clamp(40px,3.4vw,68px);padding-right:clamp(40px,3.4vw,68px)}}
+@media(max-width:900px){.gp-shell{grid-template-columns:215px minmax(0,1fr)}.gp-content{padding:22px 18px 38px}.gp-resource-list{padding-left:22px}}
+@media(max-width:760px){
+.gp-content{padding:17px 13px 92px}.gp-unit-head{min-height:76px;padding:13px 12px;gap:10px}
+.gp-unit-num{width:39px;height:39px;border-radius:11px}.gp-unit-title b{font-size:12px}.gp-unit-title small{font-size:10px}
+.gp-unit-progress{width:48px;font-size:10px}.gp-resource-list{padding:9px 10px 14px}
+.gp-resource{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;padding:10px 4px}
+.gp-resource-info b{font-size:11px;overflow-wrap:anywhere}.gp-resource .gp-secondary{padding:9px 11px;min-height:36px}.gp-done-btn{width:34px;height:34px}
+.gp-modal-backdrop{padding:0;display:block}.gp-modal{width:100%;height:100vh;height:100dvh;border-radius:0}
+.gp-modal>header{min-height:62px;padding:10px 13px}.gp-modal>header>div{min-width:0;flex:1}
+.gp-modal>header b{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gp-modal>header span{font-size:10px}.gp-modal>footer{display:flex;align-items:stretch;flex-direction:column;gap:8px;padding:9px 11px calc(10px + env(safe-area-inset-bottom));font-size:9px}
+.gp-modal>footer>span{display:none}.gp-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+.gp-modal-actions button,.gp-modal-actions a{width:100%;min-width:0;justify-content:center;text-align:center;padding:9px 7px;font-size:10px}
+.gp-modal-actions [data-action="complete-active"]{grid-column:1/-1}
+}
+@media(max-width:390px){.gp-unit-progress{display:none}.gp-resource{grid-template-columns:28px minmax(0,1fr) auto}.gp-resource .gp-done-btn{grid-column:3;grid-row:1}.gp-resource .gp-secondary{grid-column:3;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.gp-unit,.gp-unit-head,.gp-resource{transition:none}}
