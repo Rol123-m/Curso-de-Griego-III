@@ -254,7 +254,7 @@ class CursoGriegoApp {
             availableCourses=(rows||[]).filter(r=>['griego-koine','hebreo-biblico','griego-iii'].includes(r.courses?.slug)).map(r=>({id:r.course_id,slug:r.courses.slug,name:r.courses.name,group_code:r.group_code||''}));
             const enrollment=availableCourses.find(r=>r.slug==='griego-iii');
             if(!enrollment)throw new Error('Tu cuenta no tiene matrícula activa en Griego III.');
-            this.usuarioActual={id:user.id,nombre:profile.full_name,email:profile.email,rol:'estudiante',esProfesor:false,grupo:enrollment.group_code,grupoNombre:enrollment.group_code?(CONFIG.GRUPOS?.[enrollment.group_code]?.nombre||'Grupo '+enrollment.group_code):'Griego Koiné',progreso:this.obtenerProgresoUsuario(user.id)};
+            this.usuarioActual={id:user.id,nombre:profile.full_name,email:profile.email,rol:'estudiante',esProfesor:false,grupo:enrollment.group_code,grupoNombre:enrollment.group_code?(CONFIG.GRUPOS?.[enrollment.group_code]?.nombre||'Grupo '+enrollment.group_code):'Griego III',progreso:this.obtenerProgresoUsuario(user.id)};
         }else if(profile.role==='profesor'||profile.role==='direccion'){
             const {data:rows,error}=await db.from('course_teachers').select('course_id,courses(id,slug,name)').eq('teacher_id',user.id);
             if(error)throw error;
@@ -360,7 +360,7 @@ class CursoGriegoApp {
           <div class="login-container fade-in">
             <div class="login-header">
               <img src="https://raw.githubusercontent.com/Rol123-m/Curso-de-Griego-No-3.0/main/mas%20logos.jpeg" alt="Ministerio Vivos para Servir" class="logo-main">
-              <h1>Curso de Griego Koiné</h1>
+              <h1>Curso de Griego III</h1>
               <p class="text-muted">Convocatoria 2027 · Vivos para Servir</p>
             </div>
             <form id="vps-login-form" class="vps-login-form">
@@ -576,7 +576,7 @@ class CursoGriegoApp {
                                 ${esProfesor ? 
                                     `<i class="fas fa-chalkboard-teacher"></i> ${this.usuarioActual.rol} - ` : 
                                     `<i class="fas fa-user-graduate"></i> Estudiante - `}
-                                ${this.usuarioActual.grupoNombre || 'Curso de Griego Koiné Elemental'}
+                                ${this.usuarioActual.grupoNombre || 'Griego III · Sintaxis y Exégesis'}
                             </p>
                             ${!esProfesor ? `<p class="text-muted">ID: ${this.usuarioActual.id}</p>` : ''}
                         </div>
