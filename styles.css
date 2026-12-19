@@ -1792,3 +1792,5 @@ body:has(.gp-shell) .gp-top .gp-live{
 }
 @media(max-width:390px){.gp-unit-progress{display:none}.gp-resource{grid-template-columns:28px minmax(0,1fr) auto}.gp-resource .gp-done-btn{grid-column:3;grid-row:1}.gp-resource .gp-secondary{grid-column:3;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.gp-unit,.gp-unit-head,.gp-resource{transition:none}}
+
+.gp-assessment-weights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.gp-assessment-weights span{padding:12px;border:1px solid #dfe8ee;border-radius:11px;background:#f7fafc;color:#587083;font-size:11px}.gp-assessment-weights b{display:block;color:#1d5b78;font-size:17px;margin-bottom:3px}.gp-table input[type=number]{width:90px;max-width:100%;padding:8px;border:1px solid #d6e1e8;border-radius:8px;color:#23465d}@media(max-width:760px){.gp-assessment-weights{grid-template-columns:repeat(2,minmax(0,1fr))}}
