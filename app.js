@@ -277,7 +277,7 @@ class CursoGriegoApp {
         return `<label class="vps-course-switch vps-course-switch--griego-koine" aria-label="Cambiar entre cursos">
             <span>CAMBIAR ASIGNATURA</span>
             <select aria-label="Cambiar asignatura" onchange="if(this.value)window.location.assign(this.value)">
-                <option value="" selected>Griego III · actual</option>
+                <option value="" selected>Griego III · actual</option><option value="https://rol123-m.github.io/Curso-de-Griego-No-3.0/">Griego Koiné</option><option value="https://rol123-m.github.io/Curso-de-Hebreo-No-2.0/">Hebreo Bíblico</option>
                 <option value="https://rol123-m.github.io/Curso-de-Griego-No-3.0/">Griego Koiné</option><option value="https://rol123-m.github.io/Curso-de-Hebreo-No-2.0/">Hebreo Bíblico</option>
             </select>
         </label>`;
